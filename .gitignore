@@ -22,13 +22,13 @@ src/config.h.in
 *.la
 *.lo
 *.diff
-*.bin
-siddefs*.h
 src/config.h
-src/sidplayfp/sidversion.h
 src/stamp-h1
 tests/*.exe
 tests/*.log
 tests/*.trs
 libsidplayfp-*.tar.gz
 *build/
+.DS_Store
+*~
+xcuserdata
