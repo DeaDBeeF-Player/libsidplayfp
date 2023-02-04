@@ -109,6 +109,9 @@ private:
     /// Last written value
     unsigned char busValue;
 
+    // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+    bool isMuted{false};
+
     /**
      * Emulated nonlinearity of the envelope DAC.
      *
@@ -142,6 +145,7 @@ private:
 public:
     SID();
     ~SID();
+
 
     /**
      * Set chip model.
@@ -208,6 +212,11 @@ public:
      * @param value value to write
      */
     void write(int offset, unsigned char value);
+
+    /**
+     * +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+     */
+    void setIsMuted(bool muted) { isMuted = muted; }
 
     /**
      * Setting of SID sampling parameters.
@@ -330,21 +339,28 @@ int SID::clock(unsigned int cycles, short* buf)
         {
             for (unsigned int i = 0; i < delta_t; i++)
             {
-                // clock waveform generators
-                voice[0].wave()->clock();
-                voice[1].wave()->clock();
-                voice[2].wave()->clock();
+                // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+                if (likely(!isMuted)) {
+                    // clock waveform generators
+                    voice[0].wave()->clock();
+                    voice[1].wave()->clock();
+                    voice[2].wave()->clock();
 
-                // clock envelope generators
-                voice[0].envelope()->clock();
-                voice[1].envelope()->clock();
-                voice[2].envelope()->clock();
+                    // clock envelope generators
+                    voice[0].envelope()->clock();
+                    voice[1].envelope()->clock();
+                    voice[2].envelope()->clock();
 
-                const int sidOutput = static_cast<int>(filter->clock(voice[0], voice[1], voice[2]));
-                const int c64Output = externalFilter.clock(sidOutput + INT16_MIN);
-                if (unlikely(resampler->input(c64Output)))
+                    const int sidOutput = static_cast<int>(filter->clock(voice[0], voice[1], voice[2]));
+                    const int c64Output = externalFilter.clock(sidOutput + INT16_MIN);
+                    if (unlikely(resampler->input(c64Output)))
+                    {
+                        buf[s++] = resampler->getOutput(scaleFactor);
+                    }
+                }
+                else if (unlikely(resampler->input(0)))
                 {
-                    buf[s++] = resampler->getOutput(scaleFactor);
+                    buf[s++] = 0;
                 }
             }
 

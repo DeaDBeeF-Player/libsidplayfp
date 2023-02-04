@@ -118,6 +118,9 @@ public:
      */
     void filter(bool enable);
 
+    // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+    virtual void setIsMuted(bool muted) {}
+
     /**
      * Set SID model.
      */

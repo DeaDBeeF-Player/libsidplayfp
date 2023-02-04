@@ -205,6 +205,8 @@ public:
      */
     void mute(unsigned int sidNum, unsigned int voice, bool enable);
 
+    // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+    void setIsMuted(bool muted);
     /**
      * Enable/disable SID filter.
      * Must be called after #config or it has no effect.

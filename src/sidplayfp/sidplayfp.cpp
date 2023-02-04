@@ -116,6 +116,10 @@ void sidplayfp::filter(unsigned int sidNum, bool enable)
     sidplayer.filter(sidNum, enable);
 }
 
+void sidplayfp::setIsMuted(bool muted) {
+    sidplayer.setIsMuted(muted);
+}
+
 void sidplayfp::debug(bool enable, FILE *out)
 {
     sidplayer.debug(enable, out);
