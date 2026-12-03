@@ -491,10 +491,13 @@ void SID::setSamplingParameters(double clockFrequency, SamplingMethod method, do
     switch (method)
     {
     case DECIMATE:
-        resampler.reset(new ZeroOrderResampler(clockFrequency, samplingFrequency));
+        // +deadbeef: keep the typed pointer for the devirtualized clock loop
+        zeroOrderResampler = new ZeroOrderResampler(clockFrequency, samplingFrequency);
+        resampler.reset(zeroOrderResampler);
         break;
 
     case RESAMPLE:
+        zeroOrderResampler = nullptr;
         resampler.reset(TwoPassSincResampler::create(clockFrequency, samplingFrequency));
         break;
 
