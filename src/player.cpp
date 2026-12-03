@@ -263,7 +263,10 @@ int Player::play(unsigned int cycles)
 
     try
     {
-        for (unsigned int i = 0; i < cycles; i++)
+        // +deadbeef: also limit by time, see Player::run
+        EventScheduler &scheduler = *m_c64.getEventScheduler();
+        const event_clock_t end = scheduler.getTime(EVENT_CLOCK_PHI1) + cycles;
+        for (unsigned int i = 0; (i < cycles) && (scheduler.getTime(EVENT_CLOCK_PHI1) < end); i++)
             m_c64.clock();
 
         int sampleCount = 0;
@@ -315,7 +318,14 @@ void Player::setIsMuted(bool muted) {
  */
 void Player::run(unsigned int events)
 {
-    for (unsigned int i = 0; (m_isPlaying != state_t::STOPPED) && (i < events); i++)
+    // +deadbeef: idle loop skipping removes the CPU from the event scheduler,
+    // so a single event can advance the time by many cycles.
+    // Also stop after the same number of cycles, so that the SID buffers can't overflow.
+    // While the CPU is running there is at least one event per cycle, so this changes nothing.
+    EventScheduler &scheduler = *m_c64.getEventScheduler();
+    const event_clock_t end = scheduler.getTime(EVENT_CLOCK_PHI1) + events;
+    for (unsigned int i = 0; (m_isPlaying != state_t::STOPPED) && (i < events)
+         && (scheduler.getTime(EVENT_CLOCK_PHI1) < end); i++)
         m_c64.clock();
 }
 

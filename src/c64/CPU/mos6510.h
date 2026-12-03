@@ -161,6 +161,22 @@ private:
     /// Table of CPU opcode implementations
     struct ProcessorCycle instrTable[0x101 << 3];
 
+    // +deadbeef: idle loop skipping.
+    // While the CPU spins in a "JMP *" loop with no interrupt pending, it is removed from
+    // the event scheduler. Its state is reconstructed when an external signal arrives.
+
+    /// Set by jmp_instr when the instruction just executed is a "JMP *" idle loop
+    bool m_idleLoopDetected{false};
+
+    /// CPU is suspended in an idle loop
+    bool m_isIdle{false};
+
+    /// Address of the "JMP *" instruction
+    uint_least16_t m_idleLoopAddr{0};
+
+    /// PHI2 cycle of the first skipped CPU cycle
+    event_clock_t m_idleResumeCycle{0};
+
 private:
     void eventWithoutSteals();
     void eventWithSteals();
@@ -173,6 +189,10 @@ private:
     FastEventCallback<MOS6510, &MOS6510::eventWithSteals> m_steal;
 
     FastEventCallback<MOS6510, &MOS6510::removeIRQ> clearInt;
+
+    // +deadbeef: idle loop skipping
+    inline void wakeFromIdle();
+    static inline bool isIdleLoopAddrSafe(uint_least16_t addr);
 
     inline void Initialise();
 
