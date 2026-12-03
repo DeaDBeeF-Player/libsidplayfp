@@ -87,6 +87,24 @@ public:
     virtual bool input(int sample) = 0;
 
     /**
+     * +deadbeef: optimization for seeking.
+     * Input the given number of silent samples, without computing the output.
+     *
+     * @param cycles number of input samples
+     * @return number of output samples that would be produced
+     */
+    virtual int skipSilence(unsigned int cycles)
+    {
+        int produced = 0;
+        for (unsigned int i = 0; i < cycles; i++)
+        {
+            if (input(0))
+                produced++;
+        }
+        return produced;
+    }
+
+    /**
      * Output a sample from resampler.
      *
      * @return resampled sample
