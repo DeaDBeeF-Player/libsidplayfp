@@ -341,10 +341,18 @@ int SID::clock(unsigned int cycles, short* buf)
 
         if (likely(delta_t > 0))
         {
-            for (unsigned int i = 0; i < delta_t; i++)
+            // +deadbeef: optimization for seeking, mute the sidemu while seeking to get better speed.
+            // Only advance the resampler to produce the right number of silent samples.
+            if (unlikely(isMuted))
             {
-                // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
-                if (likely(!isMuted)) {
+                const int produced = resampler->skipSilence(delta_t);
+                std::fill_n(buf + s, produced, static_cast<short>(0));
+                s += produced;
+            }
+            else
+            {
+                for (unsigned int i = 0; i < delta_t; i++)
+                {
                     // clock waveform generators
                     voice[0]->wave()->clock();
                     voice[1]->wave()->clock();
@@ -359,10 +367,6 @@ int SID::clock(unsigned int cycles, short* buf)
                     {
                         buf[s++] = resampler->getOutput();
                     }
-                }
-                else if (unlikely(resampler->input(0)))
-                {
-                    buf[s++] = 0;
                 }
             }
 

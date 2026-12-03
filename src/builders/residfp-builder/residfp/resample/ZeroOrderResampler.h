@@ -74,6 +74,45 @@ public:
         return ready;
     }
 
+    /**
+     * +deadbeef: optimization for seeking.
+     * Same as calling input(0) for each cycle, but advances over cycles
+     * which don't produce output in a single step.
+     */
+    int skipSilence(unsigned int cycles) override
+    {
+        int produced = 0;
+
+        while (cycles != 0)
+        {
+            // one input() step
+            if (sampleOffset < 1024)
+            {
+                produced++;
+                sampleOffset += cyclesPerSample;
+            }
+
+            sampleOffset -= 1024;
+            cycles--;
+
+            // the following steps don't produce output while sampleOffset >= 1024
+            if (sampleOffset >= 1024)
+            {
+                unsigned int steps = static_cast<unsigned int>(sampleOffset >> 10);
+                if (steps > cycles)
+                    steps = cycles;
+                sampleOffset -= static_cast<int>(steps) << 10;
+                cycles -= steps;
+            }
+        }
+
+        cachedSample = 0;
+        if (produced)
+            outputValue = 0;
+
+        return produced;
+    }
+
     int output() const override { return outputValue; }
 
     void reset() override
