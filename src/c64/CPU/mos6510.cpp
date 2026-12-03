@@ -56,7 +56,77 @@ void MOS6510::eventWithoutSteals()
 {
     const ProcessorCycle &instr = instrTable[cycleCount++];
     (this->*(instr.func)) ();
+
+    // +deadbeef: idle loop skipping, suspend the CPU instead of rescheduling it.
+    if (m_idleLoopDetected)
+    {
+        m_idleLoopDetected = false;
+        m_isIdle = true;
+        m_idleResumeCycle = eventScheduler.getTime(EVENT_CLOCK_PHI2) + 1;
+        return;
+    }
+
     eventScheduler.schedule(m_nosteal, 1);
+}
+
+/**
+ * +deadbeef: idle loop skipping.
+ *
+ * The skipped "JMP *" loop only reads its own 3 bytes, which have no side effects
+ * outside of the I/O area, so the loop is only skipped when it is not located there,
+ * nor at the processor port.
+ */
+bool MOS6510::isIdleLoopAddrSafe(uint_least16_t addr)
+{
+    // the loop occupies addr .. addr+2, which may wrap around to 0x0000
+    if (addr <= 0x0001 || addr >= 0xfffe)
+        return false;
+    if (addr >= 0xcffe && addr <= 0xdfff)
+        return false;
+    return true;
+}
+
+/**
+ * +deadbeef: idle loop skipping.
+ *
+ * Resume the CPU suspended in a "JMP *" loop: reconstruct the state it would have
+ * after running the loop for every skipped cycle, and put it back on the scheduler.
+ * Must be called before any external signal changes the CPU state.
+ *
+ * At suspension the CPU has just fetched the JMP opcode, and the loop takes 3 cycles:
+ * FetchLowAddr, FetchHighAddr, jmp_instr (which fetches the next JMP opcode).
+ */
+void MOS6510::wakeFromIdle()
+{
+    m_isIdle = false;
+
+    const event_clock_t skipped = eventScheduler.getTime(EVENT_CLOCK_PHI2) - m_idleResumeCycle;
+    const uint_least16_t addr = m_idleLoopAddr;
+
+    switch (skipped % 3)
+    {
+    case 0:
+        // opcode fetched, next cycle is FetchLowAddr
+        cycleCount = JMPw << 3;
+        Register_ProgramCounter = static_cast<uint_least16_t>(addr + 1);
+        Cycle_EffectiveAddress = addr;
+        break;
+    case 1:
+        // low address fetched, next cycle is FetchHighAddr
+        cycleCount = (JMPw << 3) + 1;
+        Register_ProgramCounter = static_cast<uint_least16_t>(addr + 2);
+        Cycle_EffectiveAddress = addr & 0xff;
+        break;
+    default:
+        // high address fetched, next cycle is jmp_instr
+        cycleCount = (JMPw << 3) + 2;
+        Register_ProgramCounter = static_cast<uint_least16_t>(addr + 3);
+        Cycle_EffectiveAddress = addr;
+        break;
+    }
+
+    // the next PHI2 cycle which hasn't been executed yet
+    eventScheduler.schedule(m_nosteal, 0, EVENT_CLOCK_PHI2);
 }
 
 /**
@@ -119,6 +189,10 @@ void MOS6510::removeIRQ()
  */
 void MOS6510::setRDY(bool newRDY)
 {
+    // +deadbeef: idle loop skipping
+    if (m_isIdle)
+        wakeFromIdle();
+
     rdy = newRDY;
 
     if (rdy)
@@ -184,6 +258,10 @@ void MOS6510::triggerRST()
  */
 void MOS6510::triggerNMI()
 {
+    // +deadbeef: idle loop skipping
+    if (m_isIdle)
+        wakeFromIdle();
+
     nmiFlag = true;
     calculateInterruptTriggerCycle();
 
@@ -200,6 +278,10 @@ void MOS6510::triggerNMI()
  */
 void MOS6510::triggerIRQ()
 {
+    // +deadbeef: idle loop skipping
+    if (m_isIdle)
+        wakeFromIdle();
+
     irqAssertedOnPin = true;
     calculateInterruptTriggerCycle();
 
@@ -666,9 +748,31 @@ void MOS6510::cli_instr()
 
 void MOS6510::jmp_instr()
 {
+    // +deadbeef: idle loop skipping, address of this instruction (when it's a 3-byte JMP)
+    const uint_least16_t instrAddr = static_cast<uint_least16_t>(Register_ProgramCounter - 3);
+
     Register_ProgramCounter = Cycle_EffectiveAddress;
 
     interruptsAndNextOpcode();
+
+    // +deadbeef: idle loop skipping.
+    // A "JMP *" just fetched its own opcode again, and no interrupt can occur:
+    // the CPU will spin here until an external signal arrives.
+    // jmp_instr is shared with JMP (ind) and JSR, but the JMP abs opcode can only
+    // be fetched from instrAddr when the instruction is a JMP abs to itself.
+    if (cycleCount == (JMPw << 3)
+        && Cycle_EffectiveAddress == instrAddr
+        && rdy
+        && !checkInterrupts()
+        && isIdleLoopAddrSafe(instrAddr))
+    {
+#ifdef DEBUG
+        if (dodump)
+            return;
+#endif
+        m_idleLoopAddr = instrAddr;
+        m_idleLoopDetected = true;
+    }
 }
 
 void MOS6510::pha_instr()
@@ -2165,6 +2269,10 @@ void MOS6510::Initialise()
     // Signals
     rdy = true;
     d1x1 = false;
+
+    // +deadbeef: idle loop skipping
+    m_idleLoopDetected = false;
+    m_isIdle = false;
 
     eventScheduler.schedule(m_nosteal, 0, EVENT_CLOCK_PHI2);
 }
