@@ -173,7 +173,7 @@ public:
 namespace reSIDfp
 {
 
-RESID_INLINE
+RESID_FORCE_INLINE // +deadbeef
 void EnvelopeGenerator::clock()
 {
     env3 = envelope_counter;

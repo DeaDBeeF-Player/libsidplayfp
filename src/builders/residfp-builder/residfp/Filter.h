@@ -210,7 +210,7 @@ public:
 namespace reSIDfp
 {
 
-RESID_INLINE
+RESID_FORCE_INLINE // +deadbeef
 unsigned short Filter::clock(Voice& voice1, Voice& voice2, Voice& voice3)
 {
     const int V1 = getNormalizedVoice(voice1);

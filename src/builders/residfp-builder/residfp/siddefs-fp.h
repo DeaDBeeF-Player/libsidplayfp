@@ -59,4 +59,12 @@ const char* residfp_version_string = "2.4.1";
 #define RESID_INLINING 1
 #define RESID_INLINE inline
 
+// +deadbeef: force inlining of the functions called in the per-cycle clock loop,
+// which the compiler otherwise keeps out of line even at -O3.
+#if RESID_INLINING && (defined(__GNUC__) || defined(__clang__))
+#  define RESID_FORCE_INLINE inline __attribute__((always_inline))
+#else
+#  define RESID_FORCE_INLINE RESID_INLINE
+#endif
+
 #endif // SIDDEFS_FP_H

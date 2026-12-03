@@ -61,7 +61,7 @@ public:
      *
      * @return the voice analog output
      */
-    RESID_INLINE
+    RESID_FORCE_INLINE // +deadbeef
     float output()
     {
         unsigned int const wav = waveformGenerator.output();
