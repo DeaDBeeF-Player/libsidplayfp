@@ -1242,6 +1242,7 @@
 					"$(SRCROOT)/../../src",
 					"$(SRCROOT)/../../src/builders/residfp-builder/residfp",
 				);
+				LD_DYLIB_INSTALL_NAME = "@loader_path/$(EXECUTABLE_PATH)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 			};
@@ -1267,6 +1268,7 @@
 					"$(SRCROOT)/../../src",
 					"$(SRCROOT)/../../src/builders/residfp-builder/residfp",
 				);
+				LD_DYLIB_INSTALL_NAME = "@loader_path/$(EXECUTABLE_PATH)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 			};
