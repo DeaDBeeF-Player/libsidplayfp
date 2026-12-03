@@ -357,23 +357,36 @@ int SID::clockVoices(unsigned int cycles, short* buf, FilterT* f, ResamplerT* r)
 {
     int s = 0;
 
+    // Load the component pointers once: the compiler can't prove that the stores
+    // in the loop don't modify them, and would otherwise reload them on every cycle.
+    Voice* const voice0 = voice[0].get();
+    Voice* const voice1 = voice[1].get();
+    Voice* const voice2 = voice[2].get();
+    WaveformGenerator* const wave0 = voice0->wave();
+    WaveformGenerator* const wave1 = voice1->wave();
+    WaveformGenerator* const wave2 = voice2->wave();
+    EnvelopeGenerator* const envelope0 = voice0->envelope();
+    EnvelopeGenerator* const envelope1 = voice1->envelope();
+    EnvelopeGenerator* const envelope2 = voice2->envelope();
+    ExternalFilter* const extFilter = externalFilter.get();
+
     for (unsigned int i = 0; i < cycles; i++)
     {
         // clock waveform generators
-        voice[0]->wave()->clock();
-        voice[1]->wave()->clock();
-        voice[2]->wave()->clock();
+        wave0->clock();
+        wave1->clock();
+        wave2->clock();
 
         // clock envelope generators
-        voice[0]->envelope()->clock();
-        voice[1]->envelope()->clock();
-        voice[2]->envelope()->clock();
+        envelope0->clock();
+        envelope1->clock();
+        envelope2->clock();
 
         // same as output(), but with the concrete filter type
-        const int v1 = voice[0]->output(voice[2]->wave());
-        const int v2 = voice[1]->output(voice[0]->wave());
-        const int v3 = voice[2]->output(voice[1]->wave());
-        const int sample = externalFilter->clock(f->clock(v1, v2, v3));
+        const int v1 = voice0->output(wave2);
+        const int v2 = voice1->output(wave0);
+        const int v3 = voice2->output(wave1);
+        const int sample = extFilter->clock(f->clock(v1, v2, v3));
 
         if (unlikely(r->input(sample)))
         {

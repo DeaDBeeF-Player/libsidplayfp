@@ -391,7 +391,7 @@ public:
 namespace reSIDfp
 {
 
-RESID_INLINE
+RESID_FORCE_INLINE // +deadbeef
 unsigned short Filter6581::clock(int voice1, int voice2, int voice3)
 {
     voice1 = (voice1 * voiceScaleS11 >> 15) + voiceDC;

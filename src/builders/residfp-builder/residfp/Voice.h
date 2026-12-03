@@ -66,7 +66,7 @@ public:
      * @param ringModulator Ring-modulator for waveform
      * @return the voice analog output
      */
-    RESID_INLINE
+    RESID_FORCE_INLINE // +deadbeef
     int output(const WaveformGenerator* ringModulator) const
     {
         unsigned int const wav = waveformGenerator->output(ringModulator);
