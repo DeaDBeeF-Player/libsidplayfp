@@ -39,6 +39,7 @@ class ExternalFilter;
 class Potentiometer;
 class Voice;
 class Resampler;
+class ZeroOrderResampler;
 
 /**
  * SID error exception.
@@ -77,6 +78,10 @@ private:
 
     /// Resampler used by audio generation code.
     std::unique_ptr<Resampler> resampler;
+
+    // +deadbeef: the resampler, if it's a ZeroOrderResampler, otherwise nullptr.
+    // Allows calling it without virtual dispatch in the per-cycle loop.
+    ZeroOrderResampler* zeroOrderResampler{nullptr};
 
     /// Paddle X register support
     std::unique_ptr<Potentiometer> const potX;
@@ -136,6 +141,21 @@ private:
      * @return the output sample
      */
     int output() const;
+
+    /**
+     * +deadbeef: per-cycle audio generation loop, specialized for the concrete
+     * filter and resampler types, so that their clock/input methods are called
+     * without virtual dispatch and can be inlined.
+     * Produces exactly the same output as clocking with output().
+     *
+     * @param cycles the number of cycles to clock
+     * @param buf the output buffer
+     * @param f the active filter
+     * @param r the resampler
+     * @return the number of samples written to buf
+     */
+    template<class FilterT, class ResamplerT>
+    int clockVoices(unsigned int cycles, short* buf, FilterT* f, ResamplerT* r);
 
     /**
      * Calculate the numebr of cycles according to current parameters
@@ -296,9 +316,12 @@ public:
 #include <algorithm>
 
 #include "Filter.h"
+#include "Filter6581.h"
+#include "Filter8580.h"
 #include "ExternalFilter.h"
 #include "Voice.h"
 #include "resample/Resampler.h"
+#include "resample/ZeroOrderResampler.h"
 
 namespace reSIDfp
 {
@@ -328,6 +351,38 @@ int SID::output() const
     return externalFilter->clock(filter->clock(v1, v2, v3));
 }
 
+template<class FilterT, class ResamplerT>
+RESID_INLINE
+int SID::clockVoices(unsigned int cycles, short* buf, FilterT* f, ResamplerT* r)
+{
+    int s = 0;
+
+    for (unsigned int i = 0; i < cycles; i++)
+    {
+        // clock waveform generators
+        voice[0]->wave()->clock();
+        voice[1]->wave()->clock();
+        voice[2]->wave()->clock();
+
+        // clock envelope generators
+        voice[0]->envelope()->clock();
+        voice[1]->envelope()->clock();
+        voice[2]->envelope()->clock();
+
+        // same as output(), but with the concrete filter type
+        const int v1 = voice[0]->output(voice[2]->wave());
+        const int v2 = voice[1]->output(voice[0]->wave());
+        const int v3 = voice[2]->output(voice[1]->wave());
+        const int sample = externalFilter->clock(f->clock(v1, v2, v3));
+
+        if (unlikely(r->input(sample)))
+        {
+            buf[s++] = r->getOutput();
+        }
+    }
+
+    return s;
+}
 
 RESID_INLINE
 int SID::clock(unsigned int cycles, short* buf)
@@ -349,25 +404,18 @@ int SID::clock(unsigned int cycles, short* buf)
                 std::fill_n(buf + s, produced, static_cast<short>(0));
                 s += produced;
             }
+            // +deadbeef: dispatch once per chunk to a loop specialized for the concrete filter and resampler
+            else if (filter == filter6581.get())
+            {
+                s += zeroOrderResampler != nullptr
+                    ? clockVoices(delta_t, buf + s, filter6581.get(), zeroOrderResampler)
+                    : clockVoices(delta_t, buf + s, filter6581.get(), resampler.get());
+            }
             else
             {
-                for (unsigned int i = 0; i < delta_t; i++)
-                {
-                    // clock waveform generators
-                    voice[0]->wave()->clock();
-                    voice[1]->wave()->clock();
-                    voice[2]->wave()->clock();
-
-                    // clock envelope generators
-                    voice[0]->envelope()->clock();
-                    voice[1]->envelope()->clock();
-                    voice[2]->envelope()->clock();
-
-                    if (unlikely(resampler->input(output())))
-                    {
-                        buf[s++] = resampler->getOutput();
-                    }
-                }
+                s += zeroOrderResampler != nullptr
+                    ? clockVoices(delta_t, buf + s, filter8580.get(), zeroOrderResampler)
+                    : clockVoices(delta_t, buf + s, filter8580.get(), resampler.get());
             }
 
             cycles -= delta_t;
