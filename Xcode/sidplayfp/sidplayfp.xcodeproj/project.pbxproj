@@ -52,7 +52,6 @@
 		2DC6C7C6295701B900A63CEB /* SidBank.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C6D0295701B900A63CEB /* SidBank.h */; };
 		2DC6C7C7295701B900A63CEB /* Bank.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C6D1295701B900A63CEB /* Bank.h */; };
 		2DC6C7C8295701B900A63CEB /* player.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C6D2295701B900A63CEB /* player.cpp */; };
-		2DC6C7C9295701BA00A63CEB /* sidcxx14.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C6D4295701B900A63CEB /* sidcxx14.h */; };
 		2DC6C7CF295701BA00A63CEB /* exsid-emu.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C6DD295701B900A63CEB /* exsid-emu.h */; };
 		2DC6C7D1295701BA00A63CEB /* exSID_ftdiwrap.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C6E0295701B900A63CEB /* exSID_ftdiwrap.h */; };
 		2DC6C7D2295701BA00A63CEB /* exSID_defs.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C6E1295701B900A63CEB /* exSID_defs.h */; };
@@ -111,6 +110,7 @@
 		2DC6C80C295701BA00A63CEB /* OpAmp.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C737295701B900A63CEB /* OpAmp.h */; };
 		2DC6C80D295701BA00A63CEB /* Filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C738295701B900A63CEB /* Filter.cpp */; };
 		2DC6C80E295701BA00A63CEB /* Potentiometer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C739295701B900A63CEB /* Potentiometer.h */; };
+		DB1601000000000000000003 /* Integrator.h in Headers */ = {isa = PBXBuildFile; fileRef = DB1601000000000000000013 /* Integrator.h */; };
 		2DC6C80F295701BA00A63CEB /* Integrator6581.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C73A295701B900A63CEB /* Integrator6581.h */; };
 		2DC6C810295701BA00A63CEB /* Filter6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C73C295701B900A63CEB /* Filter6581.cpp */; };
 		2DC6C811295701BA00A63CEB /* FilterModelConfig6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C73D295701B900A63CEB /* FilterModelConfig6581.cpp */; };
@@ -157,6 +157,7 @@
 		2DC6C83A295701BA00A63CEB /* EventScheduler.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C76C295701B900A63CEB /* EventScheduler.h */; };
 		2DC6C83B295701BA00A63CEB /* sidrandom.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C76D295701B900A63CEB /* sidrandom.h */; };
 		2DC6C83C295701BA00A63CEB /* mixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C76E295701B900A63CEB /* mixer.cpp */; };
+		DB1601000000000000000001 /* simpleMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB1601000000000000000011 /* simpleMixer.cpp */; };
 		2DC6C83D295701BA00A63CEB /* player.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C76F295701B900A63CEB /* player.h */; };
 		2DC6C840295701BA00A63CEB /* MD5.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C775295701B900A63CEB /* MD5.h */; };
 		2DC6C841295701BA00A63CEB /* MD5_Defs.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C776295701B900A63CEB /* MD5_Defs.h */; };
@@ -184,6 +185,7 @@
 		2DC6C85A295701BA00A63CEB /* SidTune.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C792295701B900A63CEB /* SidTune.cpp */; };
 		2DC6C85B295701BA00A63CEB /* SidTuneInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C793295701B900A63CEB /* SidTuneInfo.cpp */; };
 		2DC6C85C295701BA00A63CEB /* mixer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C794295701B900A63CEB /* mixer.h */; };
+		DB1601000000000000000002 /* simpleMixer.h in Headers */ = {isa = PBXBuildFile; fileRef = DB1601000000000000000012 /* simpleMixer.h */; };
 		2DC6C85D295701BA00A63CEB /* psiddrv.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C796295701B900A63CEB /* psiddrv.h */; };
 		2DC6C85E295701BA00A63CEB /* romCheck.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C797295701B900A63CEB /* romCheck.h */; };
 		2DC6C85F295701BA00A63CEB /* sidmd5.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C798295701B900A63CEB /* sidmd5.h */; };
@@ -244,7 +246,6 @@
 		2DC6C6D1295701B900A63CEB /* Bank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Bank.h; sourceTree = "<group>"; };
 		2DC6C6D2295701B900A63CEB /* player.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = player.cpp; sourceTree = "<group>"; };
 		2DC6C6D3295701B900A63CEB /* poweron.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = poweron.bin; sourceTree = "<group>"; };
-		2DC6C6D4295701B900A63CEB /* sidcxx14.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidcxx14.h; sourceTree = "<group>"; };
 		2DC6C6D7295701B900A63CEB /* hardsid-emu-win.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "hardsid-emu-win.cpp"; sourceTree = "<group>"; };
 		2DC6C6D8295701B900A63CEB /* hardsid-emu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "hardsid-emu.h"; sourceTree = "<group>"; };
 		2DC6C6D9295701B900A63CEB /* hardsid-emu-unix.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "hardsid-emu-unix.cpp"; sourceTree = "<group>"; };
@@ -336,6 +337,7 @@
 		2DC6C737295701B900A63CEB /* OpAmp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OpAmp.h; sourceTree = "<group>"; };
 		2DC6C738295701B900A63CEB /* Filter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Filter.cpp; sourceTree = "<group>"; };
 		2DC6C739295701B900A63CEB /* Potentiometer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Potentiometer.h; sourceTree = "<group>"; };
+		DB1601000000000000000013 /* Integrator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Integrator.h; sourceTree = "<group>"; };
 		2DC6C73A295701B900A63CEB /* Integrator6581.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Integrator6581.h; sourceTree = "<group>"; };
 		2DC6C73B295701B900A63CEB /* README */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README; sourceTree = "<group>"; };
 		2DC6C73C295701B900A63CEB /* Filter6581.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Filter6581.cpp; sourceTree = "<group>"; };
@@ -388,6 +390,7 @@
 		2DC6C76C295701B900A63CEB /* EventScheduler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EventScheduler.h; sourceTree = "<group>"; };
 		2DC6C76D295701B900A63CEB /* sidrandom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidrandom.h; sourceTree = "<group>"; };
 		2DC6C76E295701B900A63CEB /* mixer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mixer.cpp; sourceTree = "<group>"; };
+		DB1601000000000000000011 /* simpleMixer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = simpleMixer.cpp; sourceTree = "<group>"; };
 		2DC6C76F295701B900A63CEB /* player.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = player.h; sourceTree = "<group>"; };
 		2DC6C772295701B900A63CEB /* md5Factory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = md5Factory.cpp; sourceTree = "<group>"; };
 		2DC6C774295701B900A63CEB /* MD5.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = MD5.cpp; sourceTree = "<group>"; };
@@ -421,6 +424,7 @@
 		2DC6C792295701B900A63CEB /* SidTune.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidTune.cpp; sourceTree = "<group>"; };
 		2DC6C793295701B900A63CEB /* SidTuneInfo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidTuneInfo.cpp; sourceTree = "<group>"; };
 		2DC6C794295701B900A63CEB /* mixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mixer.h; sourceTree = "<group>"; };
+		DB1601000000000000000012 /* simpleMixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = simpleMixer.h; sourceTree = "<group>"; };
 		2DC6C795295701B900A63CEB /* psiddrv.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = psiddrv.bin; sourceTree = "<group>"; };
 		2DC6C796295701B900A63CEB /* psiddrv.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = psiddrv.h; sourceTree = "<group>"; };
 		2DC6C797295701B900A63CEB /* romCheck.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = romCheck.h; sourceTree = "<group>"; };
@@ -468,7 +472,6 @@
 				2DC6C6A5295701B900A63CEB /* c64 */,
 				2DC6C6D2295701B900A63CEB /* player.cpp */,
 				2DC6C6D3295701B900A63CEB /* poweron.bin */,
-				2DC6C6D4295701B900A63CEB /* sidcxx14.h */,
 				2DC6C6D5295701B900A63CEB /* builders */,
 				2DC6C754295701B900A63CEB /* Event.h */,
 				2DC6C755295701B900A63CEB /* sidtune */,
@@ -478,12 +481,14 @@
 				2DC6C76C295701B900A63CEB /* EventScheduler.h */,
 				2DC6C76D295701B900A63CEB /* sidrandom.h */,
 				2DC6C76E295701B900A63CEB /* mixer.cpp */,
+				DB1601000000000000000011 /* simpleMixer.cpp */,
 				2DC6C76F295701B900A63CEB /* player.h */,
 				2DC6C771295701B900A63CEB /* utils */,
 				2DC6C783295701B900A63CEB /* EventScheduler.cpp */,
 				2DC6C784295701B900A63CEB /* SidInfoImpl.h */,
 				2DC6C785295701B900A63CEB /* sidplayfp */,
 				2DC6C794295701B900A63CEB /* mixer.h */,
+				DB1601000000000000000012 /* simpleMixer.h */,
 				2DC6C795295701B900A63CEB /* psiddrv.bin */,
 				2DC6C796295701B900A63CEB /* psiddrv.h */,
 				2DC6C797295701B900A63CEB /* romCheck.h */,
@@ -730,6 +735,7 @@
 				2DC6C737295701B900A63CEB /* OpAmp.h */,
 				2DC6C738295701B900A63CEB /* Filter.cpp */,
 				2DC6C739295701B900A63CEB /* Potentiometer.h */,
+				DB1601000000000000000013 /* Integrator.h */,
 				2DC6C73A295701B900A63CEB /* Integrator6581.h */,
 				2DC6C73B295701B900A63CEB /* README */,
 				2DC6C73C295701B900A63CEB /* Filter6581.cpp */,
@@ -940,7 +946,6 @@
 				2DC6C7AE295701B900A63CEB /* mmu.h in Headers */,
 				2DC6C801295701BA00A63CEB /* SincResampler.h in Headers */,
 				2DC6C7EF295701BA00A63CEB /* filter8580new.h in Headers */,
-				2DC6C7C9295701BA00A63CEB /* sidcxx14.h in Headers */,
 				2DC6C7BF295701B900A63CEB /* ColorRAMBank.h in Headers */,
 				2DC6C840295701BA00A63CEB /* MD5.h in Headers */,
 				2DC6C825295701BA00A63CEB /* residfp.h in Headers */,
@@ -962,6 +967,7 @@
 				2DC6C7E9295701BA00A63CEB /* wave6581__ST.h in Headers */,
 				2DC6C7C7295701B900A63CEB /* Bank.h in Headers */,
 				2DC6C808295701BA00A63CEB /* Integrator8580.h in Headers */,
+				DB1601000000000000000003 /* Integrator.h in Headers */,
 				2DC6C80F295701BA00A63CEB /* Integrator6581.h in Headers */,
 				2DC6C7B4295701B900A63CEB /* tod.h in Headers */,
 				2DC6C800295701BA00A63CEB /* ZeroOrderResampler.h in Headers */,
@@ -982,6 +988,7 @@
 				2DC6C838295701BA00A63CEB /* stringutils.h in Headers */,
 				2DC6C822295701BA00A63CEB /* Filter8580.h in Headers */,
 				2DC6C85C295701BA00A63CEB /* mixer.h in Headers */,
+				DB1601000000000000000002 /* simpleMixer.h in Headers */,
 				2DC6C81E295701BA00A63CEB /* SID.h in Headers */,
 				2DC6C803295701BA00A63CEB /* Spline.h in Headers */,
 				2DC6C7C3295701B900A63CEB /* NullSid.h in Headers */,
@@ -1101,6 +1108,7 @@
 				2DC6C7F5295701BA00A63CEB /* version.cc in Sources */,
 				2DC6C7B8295701B900A63CEB /* timer.cpp in Sources */,
 				2DC6C83C295701BA00A63CEB /* mixer.cpp in Sources */,
+				DB1601000000000000000001 /* simpleMixer.cpp in Sources */,
 				2DC6C833295701BA00A63CEB /* prg.cpp in Sources */,
 				2DC6C821295701BA00A63CEB /* Spline.cpp in Sources */,
 				2DC6C7FC295701BA00A63CEB /* OpAmp.cpp in Sources */,
