@@ -27,6 +27,7 @@
 #include "sidcxx11.h"
 
 #include <stdint.h>
+#include <stddef.h>
 
 #include <vector>
 
