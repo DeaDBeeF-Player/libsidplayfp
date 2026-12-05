@@ -65,7 +65,77 @@ void MOS6510::eventWithoutSteals()
 {
     const ProcessorCycle &instr = instrTable[cycleCount++];
     (instr.func)(*this);
+
+    // +deadbeef: idle loop skipping
+    if (m_idleLoop)
+        skipIdleLoop();
+
     eventScheduler.schedule(m_nosteal, 1);
+}
+
+/**
+ * +deadbeef: idle loop skipping.
+ *
+ * The skipped "JMP *" loop only reads its own 3 bytes, which have no side effects
+ * outside of the I/O area, nor at the processor port, so the loop is only skipped
+ * when it is not located there.
+ */
+bool MOS6510::isIdleLoopAddrSafe(uint_least16_t addr)
+{
+    // the loop occupies addr .. addr+2, which may wrap around to 0x0000
+    if (addr <= 0x0001 || addr >= 0xfffe)
+        return false;
+    if (addr >= 0xcffe && addr <= 0xdfff)
+        return false;
+    return true;
+}
+
+/**
+ * +deadbeef: idle loop skipping.
+ *
+ * Called after executing a cycle of a "JMP *" loop: skip the loop cycles
+ * until the next event, and reconstruct the state that the loop would have
+ * after running for every skipped cycle.
+ *
+ * Nothing else happens until the next event, and memory can only be changed
+ * by the CPU, so every iteration of the loop is the same:
+ * FetchLowAddr, FetchHighAddr, jmp_instr (which fetches the JMP opcode again).
+ * It's skipped only while no interrupt is pending, so jmp_instr can't start one.
+ * Every change of the CPU state from outside (IRQ, NMI, RDY, reset) is made by an event,
+ * so it sees the same state as without skipping.
+ */
+void MOS6510::skipIdleLoop()
+{
+    if ((interruptCycle != MAX) || checkInterrupts())
+        return;
+
+    const unsigned int skipped = eventScheduler.skipCycles();
+    if (skipped == 0)
+        return;
+
+    // the next cycle of the loop to execute
+    const uint_least16_t addr = m_idleLoopAddr;
+    const unsigned int loopCycle = (static_cast<unsigned int>(cycleCount - (JMPw << 3)) + skipped) % 3;
+    cycleCount = (JMPw << 3) + loopCycle;
+
+    switch (loopCycle)
+    {
+    case 0:
+        // opcode fetched, next cycle is FetchLowAddr
+        Register_ProgramCounter = static_cast<uint_least16_t>(addr + 1);
+        Cycle_EffectiveAddress = addr;
+        break;
+    case 1:
+        // low address fetched, next cycle is FetchHighAddr
+        Register_ProgramCounter = static_cast<uint_least16_t>(addr + 2);
+        Cycle_EffectiveAddress = addr & 0xff;
+        break;
+    default:
+        // high address fetched, next cycle is jmp_instr
+        Register_ProgramCounter = static_cast<uint_least16_t>(addr + 3);
+        Cycle_EffectiveAddress = addr;
+        break;
+    }
 }
 
 /**
@@ -677,9 +747,25 @@ void MOS6510::cli_instr()
 
 void MOS6510::jmp_instr()
 {
+    // +deadbeef: idle loop skipping.
+    // jmp_instr is shared with JMP (ind) and JSR, check that this is JMP abs,
+    // which started 3 bytes before the current PC.
+    const bool isJmpAbs = (cycleCount >> 3) == JMPw;
+    const uint_least16_t instrAddr = static_cast<uint_least16_t>(Register_ProgramCounter - 3);
+
     Register_ProgramCounter = Cycle_EffectiveAddress;
 
     interruptsAndNextOpcode();
+
+    // +deadbeef: idle loop skipping.
+    // A "JMP *" which just fetched its own opcode again, without starting an interrupt,
+    // will spin until an external signal arrives.
+    m_idleLoop = isJmpAbs
+        && (cycleCount == (JMPw << 3))
+        && (Cycle_EffectiveAddress == instrAddr)
+        && isIdleLoopAddrSafe(instrAddr)
+        && !cpu_debug;
+    m_idleLoopAddr = instrAddr;
 }
 
 void MOS6510::pha_instr()
@@ -2182,6 +2268,9 @@ void MOS6510::Initialise()
     rdy = true;
     d1x1 = false;
 
+    // +deadbeef: idle loop skipping
+    m_idleLoop = false;
+
     eventScheduler.schedule(m_nosteal, 0, EVENT_CLOCK_PHI2);
 }
 
@@ -2218,6 +2307,9 @@ const char *MOS6510::credits()
 
 void MOS6510::debug(bool enable, FILE *out)
 {
+    // +deadbeef: idle loop skipping, dump every cycle of the loop
+    m_idleLoop = false;
+
     if (enable)
     {
         cpu_debug = MAKE_UNIQUE(CPUDebug);

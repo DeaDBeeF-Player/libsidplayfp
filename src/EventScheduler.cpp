@@ -30,6 +30,7 @@ void EventScheduler::reset()
 {
     firstEvent = nullptr;
     currentTime = 0;
+    skipBudget = 0; // +deadbeef: idle loop skipping
 }
 
 void EventScheduler::cancel(const Event &event)

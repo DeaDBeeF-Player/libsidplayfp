@@ -171,6 +171,17 @@ private:
     // Debug info
     std::unique_ptr<CPUDebug> cpu_debug;
 
+    // +deadbeef: idle loop skipping.
+    // While the CPU spins in a "JMP *" loop with no interrupt pending, the cycles until
+    // the next event are skipped (see EventScheduler::skipCycles), and the CPU state
+    // which the loop would have reached is reconstructed.
+
+    /// The CPU is executing a "JMP *" loop
+    bool m_idleLoop = false;
+
+    /// Address of the "JMP *" instruction
+    uint_least16_t m_idleLoopAddr = 0;
+
 private:
     void eventWithoutSteals();
     void eventWithSteals();
@@ -183,6 +194,10 @@ private:
     FastEventCallback<MOS6510, &MOS6510::eventWithSteals> m_steal;
 
     FastEventCallback<MOS6510, &MOS6510::removeIRQ> clearInt;
+
+    // +deadbeef: idle loop skipping
+    inline void skipIdleLoop();
+    static inline bool isIdleLoopAddrSafe(uint_least16_t addr);
 
     inline void Initialise();
 

@@ -67,6 +67,9 @@ private:
     /// EventScheduler's current clock.
     event_clock_t currentTime = 0;
 
+    /// +deadbeef: idle loop skipping, number of events which may still be skipped, see skipCycles
+    unsigned int skipBudget = 0;
+
 private:
     /**
      * Scan the event queue and schedule event for execution.
@@ -168,6 +171,43 @@ public:
     event_phase_t phase() const { return static_cast<event_phase_t>(currentTime & 1); }
 
     event_clock_t remaining(const Event &event) const { return event.triggerTime - currentTime; }
+
+    /**
+     * +deadbeef: idle loop skipping.
+     *
+     * Set the number of events which the caller of clock() is still going to fire,
+     * the events skipped by skipCycles are taken from it. Zero disables skipping.
+     */
+    void setSkipBudget(unsigned int events) { skipBudget = events; }
+
+    unsigned int getSkipBudget() const { return skipBudget; }
+
+    /**
+     * +deadbeef: idle loop skipping.
+     *
+     * Called from an event which would reschedule itself every cycle without any side effects
+     * (the CPU in a "JMP *" loop): advance time by as many whole cycles as possible
+     * without passing any pending event, and count each of them as a fired event.
+     * The event must then reschedule itself as usual, which puts it in the same place
+     * in the queue as it would have been after firing for every skipped cycle.
+     *
+     * @return the number of skipped cycles
+     */
+    unsigned int skipCycles()
+    {
+        unsigned int cycles = skipBudget;
+        if (firstEvent != nullptr)
+        {
+            // skip only the cycles which end before the next event
+            const event_clock_t untilNext = firstEvent->triggerTime - currentTime;
+            const event_clock_t maxCycles = untilNext > 0 ? (untilNext - 1) >> 1 : 0;
+            if (maxCycles < cycles)
+                cycles = static_cast<unsigned int>(maxCycles);
+        }
+        currentTime += static_cast<event_clock_t>(cycles) << 1;
+        skipBudget -= cycles;
+        return cycles;
+    }
 };
 
 }

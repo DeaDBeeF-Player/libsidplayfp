@@ -264,8 +264,17 @@ int Player::play(unsigned int cycles)
 
     try
     {
-        for (unsigned int i = 0; i < cycles; i++)
+        // +deadbeef: idle loop skipping, a single event can skip the CPU events of
+        // an idle loop, which are counted as fired (see EventScheduler::skipCycles),
+        // so that exactly the same number of events are processed as without skipping.
+        EventScheduler &scheduler = *m_c64.getEventScheduler();
+        unsigned int remaining = cycles;
+        while (remaining > 0)
+        {
+            scheduler.setSkipBudget(remaining - 1);
             m_c64.clock();
+            remaining = scheduler.getSkipBudget();
+        }
 
         int sampleCount = 0;
         for (sidemu *s: m_chips)
