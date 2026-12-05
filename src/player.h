@@ -83,6 +83,9 @@ private:
 
     std::unique_ptr<SimpleMixer> m_simpleMixer;
 
+    // +deadbeef: mute state, re-applied to the chips when they are (re)created
+    bool m_isMuted = false;
+
 private:
     /**
      * Get the C64 model for the current loaded tune.
@@ -147,6 +150,9 @@ public:
     void mute(unsigned int sidNum, unsigned int voice, bool enable);
 
     void filter(unsigned int sidNum, bool enable);
+
+    // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+    void setIsMuted(bool muted);
 
     const char *error() const { return m_errorString.c_str(); }
 

@@ -218,6 +218,16 @@ void Player::filter(unsigned int sidNum, bool enable)
         s->filter(enable);
 }
 
+// +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+void Player::setIsMuted(bool muted)
+{
+    m_isMuted = muted;
+    for (sidemu *s: m_chips)
+    {
+        s->setIsMuted(muted);
+    }
+}
+
 void Player::initMixer(bool stereo)
 {
     std::unique_ptr<short*[]> bufs(new short*[m_chips.size()]);
@@ -566,6 +576,12 @@ void Player::sidCreate(sidbuilder *builder, SidConfig::sid_model_t defaultModel,
                 m_chips.push_back(extraEmu);
                 m_info.m_sidModels.push_back(getSidModel(extraUserModel));
             }
+        }
+
+        // +deadbeef: chips may be reused from the builder, so always apply the current mute state
+        for (sidemu *s: m_chips)
+        {
+            s->setIsMuted(m_isMuted);
         }
     }
 }

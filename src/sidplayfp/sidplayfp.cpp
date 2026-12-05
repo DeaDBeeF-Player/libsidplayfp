@@ -101,6 +101,12 @@ void sidplayfp::filter(unsigned int sidNum, bool enable)
     sidplayer.filter(sidNum, enable);
 }
 
+// +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+void sidplayfp::setIsMuted(bool muted)
+{
+    sidplayer.setIsMuted(muted);
+}
+
 void sidplayfp::debug(bool enable, FILE *out)
 {
     sidplayer.debug(enable, out);

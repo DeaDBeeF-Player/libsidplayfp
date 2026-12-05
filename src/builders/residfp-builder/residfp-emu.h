@@ -64,6 +64,9 @@ public:
     void sampling(float systemclock, float freq,
         SidConfig::sampling_method_t method) override;
 
+    // +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+    void setIsMuted(bool muted) override { m_sid.setIsMuted(muted); }
+
     void model(SidConfig::sid_model_t model, bool digiboost) override;
 
     // Specific to residfp

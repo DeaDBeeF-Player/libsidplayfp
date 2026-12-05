@@ -176,6 +176,16 @@ public:
     void filter(unsigned int sidNum, bool enable);
 
     /**
+     * +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+     * The CPU(s) keep running, but the synthesizer is not clocked,
+     * and silence is produced. Only supported by the reSIDfp emulation,
+     * no-op for the others.
+     *
+     * @param muted true to mute all SID chips, false to unmute them.
+     */
+    void setIsMuted(bool muted);
+
+    /**
      * Get the current playing time.
      *
      * @return the current playing time measured in seconds.

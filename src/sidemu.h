@@ -119,6 +119,13 @@ public:
     void filter(bool enable);
 
     /**
+     * +deadbeef: optimization for seeking, mute the sidemu while seeking to get slightly better speed.
+     * The CPU(s) keep running, but the synthesizer is not clocked.
+     * Default implementation does nothing.
+     */
+    virtual void setIsMuted(bool muted SID_UNUSED) {}
+
+    /**
      * Set SID model.
      */
     virtual void model(SidConfig::sid_model_t model, bool digiboost) = 0;
