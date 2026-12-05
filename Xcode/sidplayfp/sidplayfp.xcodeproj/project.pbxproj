@@ -1,0 +1,902 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DB3200000000000000000068 /* ADSR.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000068 /* ADSR.cpp */; };
+		DB3200000000000000000080 /* c64.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000080 /* c64.cpp */; };
+		DB3200000000000000000002 /* Dac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000002 /* Dac.cpp */; };
+		DB3200000000000000000004 /* EnvelopeGenerator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000004 /* EnvelopeGenerator.cpp */; };
+		DB3200000000000000000042 /* EventScheduler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000042 /* EventScheduler.cpp */; };
+		DB3200000000000000000006 /* ExternalFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000006 /* ExternalFilter.cpp */; };
+		DB3200000000000000000008 /* Filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000008 /* Filter.cpp */; };
+		DB320000000000000000006C /* Filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000006C /* Filter.cpp */; };
+		DB320000000000000000000A /* Filter6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000000A /* Filter6581.cpp */; };
+		DB320000000000000000000C /* Filter8580.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000000C /* Filter8580.cpp */; };
+		DB320000000000000000000E /* FilterModelConfig.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000000E /* FilterModelConfig.cpp */; };
+		DB3200000000000000000010 /* FilterModelConfig6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000010 /* FilterModelConfig6581.cpp */; };
+		DB3200000000000000000012 /* FilterModelConfig8580.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000012 /* FilterModelConfig8580.cpp */; };
+		DB3200000000000000000100 /* iniParser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000100 /* iniParser.cpp */; };
+		DB3200000000000000000015 /* Integrator6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000015 /* Integrator6581.cpp */; };
+		DB3200000000000000000017 /* Integrator8580.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000017 /* Integrator8580.cpp */; };
+		DB32000000000000000000A0 /* interrupt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A0 /* interrupt.cpp */; };
+		DB3200000000000000000087 /* mmu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000087 /* mmu.cpp */; };
+		DB32000000000000000000B1 /* mos6510.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000B1 /* mos6510.cpp */; };
+		DB32000000000000000000B3 /* mos6510debug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000B3 /* mos6510debug.cpp */; };
+		DB32000000000000000000A2 /* mos652x.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A2 /* mos652x.cpp */; };
+		DB32000000000000000000C1 /* mos656x.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000C1 /* mos656x.cpp */; };
+		DB32000000000000000000F0 /* MUS.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F0 /* MUS.cpp */; };
+		DB320000000000000000001B /* OpAmp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000001B /* OpAmp.cpp */; };
+		DB32000000000000000000F2 /* p00.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F2 /* p00.cpp */; };
+		DB3200000000000000000044 /* player.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000044 /* player.cpp */; };
+		DB32000000000000000000F4 /* prg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F4 /* prg.cpp */; };
+		DB32000000000000000000F6 /* PSID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F6 /* PSID.cpp */; };
+		DB3200000000000000000047 /* psiddrv.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000047 /* psiddrv.cpp */; };
+		DB3200000000000000000049 /* reloc65.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000049 /* reloc65.cpp */; };
+		DB3200000000000000000060 /* residfp-builder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000060 /* residfp-builder.cpp */; };
+		DB3200000000000000000061 /* residfp-emu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000061 /* residfp-emu.cpp */; };
+		DB3200000000000000000030 /* residfp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000030 /* residfp.cpp */; };
+		DB32000000000000000000A4 /* SerialPort.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A4 /* SerialPort.cpp */; };
+		DB320000000000000000001D /* SID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000001D /* SID.cpp */; };
+		DB320000000000000000006E /* SID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000006E /* SID.cpp */; };
+		DB32000000000000000000E0 /* sidbuilder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E0 /* sidbuilder.cpp */; };
+		DB32000000000000000000E2 /* SidConfig.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E2 /* SidConfig.cpp */; };
+		DB3200000000000000000102 /* SidDatabase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000102 /* SidDatabase.cpp */; };
+		DB320000000000000000004D /* sidemu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000004D /* sidemu.cpp */; };
+		DB32000000000000000000E5 /* SidInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E5 /* SidInfo.cpp */; };
+		DB3200000000000000000064 /* sidlite-builder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000064 /* sidlite-builder.cpp */; };
+		DB3200000000000000000065 /* sidlite-emu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000065 /* sidlite-emu.cpp */; };
+		DB32000000000000000000E7 /* sidplayfp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E7 /* sidplayfp.cpp */; };
+		DB32000000000000000000E9 /* SidTune.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E9 /* SidTune.cpp */; };
+		DB32000000000000000000F8 /* SidTuneBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F8 /* SidTuneBase.cpp */; };
+		DB32000000000000000000EB /* SidTuneInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000EB /* SidTuneInfo.cpp */; };
+		DB32000000000000000000FC /* SidTuneTools.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000FC /* SidTuneTools.cpp */; };
+		DB3200000000000000000054 /* simpleMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000054 /* simpleMixer.cpp */; };
+		DB320000000000000000002C /* SincResampler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000002C /* SincResampler.cpp */; };
+		DB3200000000000000000020 /* Spline.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000020 /* Spline.cpp */; };
+		DB3200000000000000000022 /* State.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000022 /* State.cpp */; };
+		DB32000000000000000000A6 /* timer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A6 /* timer.cpp */; };
+		DB32000000000000000000A8 /* tod.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A8 /* tod.cpp */; };
+		DB3200000000000000000024 /* version.cc in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000024 /* version.cc */; };
+		DB3200000000000000000026 /* WaveformCalculator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000026 /* WaveformCalculator.cpp */; };
+		DB3200000000000000000028 /* WaveformGenerator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000028 /* WaveformGenerator.cpp */; };
+		DB3200000000000000000073 /* WavGen.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000073 /* WavGen.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2DC6C6982957019E00A63CEB /* libsidplayfp.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libsidplayfp.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB3100000000000000000001 /* array.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = array.h; sourceTree = "<group>"; };
+		DB3100000000000000000002 /* Dac.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Dac.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000003 /* Dac.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Dac.h; sourceTree = "<group>"; };
+		DB3100000000000000000004 /* EnvelopeGenerator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = EnvelopeGenerator.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000005 /* EnvelopeGenerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EnvelopeGenerator.h; sourceTree = "<group>"; };
+		DB3100000000000000000006 /* ExternalFilter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ExternalFilter.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000007 /* ExternalFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ExternalFilter.h; sourceTree = "<group>"; };
+		DB3100000000000000000008 /* Filter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Filter.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000009 /* Filter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Filter.h; sourceTree = "<group>"; };
+		DB310000000000000000000A /* Filter6581.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Filter6581.cpp; sourceTree = "<group>"; };
+		DB310000000000000000000B /* Filter6581.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Filter6581.h; sourceTree = "<group>"; };
+		DB310000000000000000000C /* Filter8580.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Filter8580.cpp; sourceTree = "<group>"; };
+		DB310000000000000000000D /* Filter8580.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Filter8580.h; sourceTree = "<group>"; };
+		DB310000000000000000000E /* FilterModelConfig.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = FilterModelConfig.cpp; sourceTree = "<group>"; };
+		DB310000000000000000000F /* FilterModelConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilterModelConfig.h; sourceTree = "<group>"; };
+		DB3100000000000000000010 /* FilterModelConfig6581.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = FilterModelConfig6581.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000011 /* FilterModelConfig6581.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilterModelConfig6581.h; sourceTree = "<group>"; };
+		DB3100000000000000000012 /* FilterModelConfig8580.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = FilterModelConfig8580.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000013 /* FilterModelConfig8580.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilterModelConfig8580.h; sourceTree = "<group>"; };
+		DB3100000000000000000014 /* Integrator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Integrator.h; sourceTree = "<group>"; };
+		DB3100000000000000000015 /* Integrator6581.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Integrator6581.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000016 /* Integrator6581.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Integrator6581.h; sourceTree = "<group>"; };
+		DB3100000000000000000017 /* Integrator8580.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Integrator8580.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000018 /* Integrator8580.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Integrator8580.h; sourceTree = "<group>"; };
+		DB3100000000000000000019 /* Limiter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Limiter.h; sourceTree = "<group>"; };
+		DB310000000000000000001A /* Noise.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Noise.h; sourceTree = "<group>"; };
+		DB310000000000000000001B /* OpAmp.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = OpAmp.cpp; sourceTree = "<group>"; };
+		DB310000000000000000001C /* OpAmp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OpAmp.h; sourceTree = "<group>"; };
+		DB310000000000000000001D /* SID.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SID.cpp; sourceTree = "<group>"; };
+		DB310000000000000000001E /* SID.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SID.h; sourceTree = "<group>"; };
+		DB310000000000000000001F /* siddefs-fp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "siddefs-fp.h"; sourceTree = "<group>"; };
+		DB3100000000000000000020 /* Spline.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Spline.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000021 /* Spline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Spline.h; sourceTree = "<group>"; };
+		DB3100000000000000000022 /* State.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = State.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000023 /* State.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = State.h; sourceTree = "<group>"; };
+		DB3100000000000000000024 /* version.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = version.cc; sourceTree = "<group>"; };
+		DB3100000000000000000025 /* Voice.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Voice.h; sourceTree = "<group>"; };
+		DB3100000000000000000026 /* WaveformCalculator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = WaveformCalculator.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000027 /* WaveformCalculator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WaveformCalculator.h; sourceTree = "<group>"; };
+		DB3100000000000000000028 /* WaveformGenerator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = WaveformGenerator.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000029 /* WaveformGenerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WaveformGenerator.h; sourceTree = "<group>"; };
+		DB310000000000000000002A /* PassThrough.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PassThrough.h; sourceTree = "<group>"; };
+		DB310000000000000000002B /* Resampler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Resampler.h; sourceTree = "<group>"; };
+		DB310000000000000000002C /* SincResampler.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SincResampler.cpp; sourceTree = "<group>"; };
+		DB310000000000000000002D /* SincResampler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SincResampler.h; sourceTree = "<group>"; };
+		DB310000000000000000002E /* TwoPassSincResampler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TwoPassSincResampler.h; sourceTree = "<group>"; };
+		DB310000000000000000002F /* ZeroOrderResampler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZeroOrderResampler.h; sourceTree = "<group>"; };
+		DB3100000000000000000030 /* residfp.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = residfp.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000031 /* residfp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = residfp.h; sourceTree = "<group>"; };
+		DB3100000000000000000032 /* residfp_defs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = residfp_defs.h; sourceTree = "<group>"; };
+		DB3100000000000000000033 /* sidversion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidversion.h; sourceTree = "<group>"; };
+		DB3100000000000000000040 /* Event.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Event.h; sourceTree = "<group>"; };
+		DB3100000000000000000041 /* EventCallback.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EventCallback.h; sourceTree = "<group>"; };
+		DB3100000000000000000042 /* EventScheduler.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = EventScheduler.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000043 /* EventScheduler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EventScheduler.h; sourceTree = "<group>"; };
+		DB3100000000000000000044 /* player.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = player.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000045 /* player.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = player.h; sourceTree = "<group>"; };
+		DB3100000000000000000046 /* properties.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = properties.h; sourceTree = "<group>"; };
+		DB3100000000000000000047 /* psiddrv.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = psiddrv.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000048 /* psiddrv.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = psiddrv.h; sourceTree = "<group>"; };
+		DB3100000000000000000049 /* reloc65.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = reloc65.cpp; sourceTree = "<group>"; };
+		DB310000000000000000004A /* reloc65.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = reloc65.h; sourceTree = "<group>"; };
+		DB310000000000000000004B /* romCheck.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = romCheck.h; sourceTree = "<group>"; };
+		DB310000000000000000004C /* sidcxx11.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidcxx11.h; sourceTree = "<group>"; };
+		DB310000000000000000004D /* sidemu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = sidemu.cpp; sourceTree = "<group>"; };
+		DB310000000000000000004E /* sidemu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidemu.h; sourceTree = "<group>"; };
+		DB310000000000000000004F /* sidendian.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidendian.h; sourceTree = "<group>"; };
+		DB3100000000000000000050 /* SidInfoImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidInfoImpl.h; sourceTree = "<group>"; };
+		DB3100000000000000000051 /* sidmd5.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidmd5.h; sourceTree = "<group>"; };
+		DB3100000000000000000052 /* sidmemory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidmemory.h; sourceTree = "<group>"; };
+		DB3100000000000000000053 /* sidrandom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidrandom.h; sourceTree = "<group>"; };
+		DB3100000000000000000054 /* simpleMixer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = simpleMixer.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000055 /* simpleMixer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = simpleMixer.h; sourceTree = "<group>"; };
+		DB3100000000000000000056 /* stringutils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = stringutils.h; sourceTree = "<group>"; };
+		DB3100000000000000000060 /* residfp-builder.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "residfp-builder.cpp"; sourceTree = "<group>"; };
+		DB3100000000000000000061 /* residfp-emu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "residfp-emu.cpp"; sourceTree = "<group>"; };
+		DB3100000000000000000062 /* residfp-emu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "residfp-emu.h"; sourceTree = "<group>"; };
+		DB3100000000000000000063 /* residfp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = residfp.h; sourceTree = "<group>"; };
+		DB3100000000000000000064 /* sidlite-builder.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "sidlite-builder.cpp"; sourceTree = "<group>"; };
+		DB3100000000000000000065 /* sidlite-emu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "sidlite-emu.cpp"; sourceTree = "<group>"; };
+		DB3100000000000000000066 /* sidlite-emu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "sidlite-emu.h"; sourceTree = "<group>"; };
+		DB3100000000000000000067 /* sidlite.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidlite.h; sourceTree = "<group>"; };
+		DB3100000000000000000068 /* ADSR.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ADSR.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000069 /* ADSR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ADSR.h; sourceTree = "<group>"; };
+		DB310000000000000000006A /* cw_tables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cw_tables.h; sourceTree = "<group>"; };
+		DB310000000000000000006B /* filt_tables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = filt_tables.h; sourceTree = "<group>"; };
+		DB310000000000000000006C /* Filter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Filter.cpp; sourceTree = "<group>"; };
+		DB310000000000000000006D /* Filter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Filter.h; sourceTree = "<group>"; };
+		DB310000000000000000006E /* SID.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SID.cpp; sourceTree = "<group>"; };
+		DB310000000000000000006F /* SID.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SID.h; sourceTree = "<group>"; };
+		DB3100000000000000000070 /* sl_constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sl_constants.h; sourceTree = "<group>"; };
+		DB3100000000000000000071 /* sl_defs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sl_defs.h; sourceTree = "<group>"; };
+		DB3100000000000000000072 /* sl_settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sl_settings.h; sourceTree = "<group>"; };
+		DB3100000000000000000073 /* WavGen.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = WavGen.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000074 /* WavGen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WavGen.h; sourceTree = "<group>"; };
+		DB3100000000000000000080 /* c64.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = c64.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000081 /* c64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = c64.h; sourceTree = "<group>"; };
+		DB3100000000000000000082 /* c64cia.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = c64cia.h; sourceTree = "<group>"; };
+		DB3100000000000000000083 /* c64cpu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = c64cpu.h; sourceTree = "<group>"; };
+		DB3100000000000000000084 /* c64env.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = c64env.h; sourceTree = "<group>"; };
+		DB3100000000000000000085 /* c64sid.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = c64sid.h; sourceTree = "<group>"; };
+		DB3100000000000000000086 /* c64vic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = c64vic.h; sourceTree = "<group>"; };
+		DB3100000000000000000087 /* mmu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mmu.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000088 /* mmu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mmu.h; sourceTree = "<group>"; };
+		DB3100000000000000000090 /* Bank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Bank.h; sourceTree = "<group>"; };
+		DB3100000000000000000091 /* ColorRAMBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ColorRAMBank.h; sourceTree = "<group>"; };
+		DB3100000000000000000092 /* DisconnectedBusBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DisconnectedBusBank.h; sourceTree = "<group>"; };
+		DB3100000000000000000093 /* ExtraSidBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ExtraSidBank.h; sourceTree = "<group>"; };
+		DB3100000000000000000094 /* IOBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IOBank.h; sourceTree = "<group>"; };
+		DB3100000000000000000095 /* NullSid.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NullSid.h; sourceTree = "<group>"; };
+		DB3100000000000000000096 /* pla.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pla.h; sourceTree = "<group>"; };
+		DB3100000000000000000097 /* SidBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidBank.h; sourceTree = "<group>"; };
+		DB3100000000000000000098 /* SystemRAMBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SystemRAMBank.h; sourceTree = "<group>"; };
+		DB3100000000000000000099 /* SystemROMBanks.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SystemROMBanks.h; sourceTree = "<group>"; };
+		DB310000000000000000009A /* ZeroRAMBank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZeroRAMBank.h; sourceTree = "<group>"; };
+		DB31000000000000000000A0 /* interrupt.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = interrupt.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000A1 /* interrupt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = interrupt.h; sourceTree = "<group>"; };
+		DB31000000000000000000A2 /* mos652x.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mos652x.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000A3 /* mos652x.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mos652x.h; sourceTree = "<group>"; };
+		DB31000000000000000000A4 /* SerialPort.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SerialPort.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000A5 /* SerialPort.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SerialPort.h; sourceTree = "<group>"; };
+		DB31000000000000000000A6 /* timer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = timer.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000A7 /* timer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = timer.h; sourceTree = "<group>"; };
+		DB31000000000000000000A8 /* tod.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = tod.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000A9 /* tod.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tod.h; sourceTree = "<group>"; };
+		DB31000000000000000000B0 /* flags.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = flags.h; sourceTree = "<group>"; };
+		DB31000000000000000000B1 /* mos6510.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mos6510.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000B2 /* mos6510.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mos6510.h; sourceTree = "<group>"; };
+		DB31000000000000000000B3 /* mos6510debug.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mos6510debug.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000B4 /* mos6510debug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mos6510debug.h; sourceTree = "<group>"; };
+		DB31000000000000000000B5 /* opcodes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = opcodes.h; sourceTree = "<group>"; };
+		DB31000000000000000000C0 /* lightpen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = lightpen.h; sourceTree = "<group>"; };
+		DB31000000000000000000C1 /* mos656x.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mos656x.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000C2 /* mos656x.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mos656x.h; sourceTree = "<group>"; };
+		DB31000000000000000000C3 /* sprites.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sprites.h; sourceTree = "<group>"; };
+		DB31000000000000000000D0 /* config.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = config.hpp; sourceTree = "<group>"; };
+		DB31000000000000000000D1 /* core.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = core.hpp; sourceTree = "<group>"; };
+		DB31000000000000000000D2 /* md5.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = md5.hpp; sourceTree = "<group>"; };
+		DB31000000000000000000E0 /* sidbuilder.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = sidbuilder.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000E1 /* sidbuilder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidbuilder.h; sourceTree = "<group>"; };
+		DB31000000000000000000E2 /* SidConfig.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidConfig.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000E3 /* SidConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidConfig.h; sourceTree = "<group>"; };
+		DB31000000000000000000E4 /* siddefs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = siddefs.h; sourceTree = "<group>"; };
+		DB31000000000000000000E5 /* SidInfo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidInfo.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000E6 /* SidInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidInfo.h; sourceTree = "<group>"; };
+		DB31000000000000000000E7 /* sidplayfp.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = sidplayfp.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000E8 /* sidplayfp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidplayfp.h; sourceTree = "<group>"; };
+		DB31000000000000000000E9 /* SidTune.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidTune.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000EA /* SidTune.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidTune.h; sourceTree = "<group>"; };
+		DB31000000000000000000EB /* SidTuneInfo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidTuneInfo.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000EC /* SidTuneInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidTuneInfo.h; sourceTree = "<group>"; };
+		DB31000000000000000000ED /* sidversion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sidversion.h; sourceTree = "<group>"; };
+		DB31000000000000000000F0 /* MUS.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = MUS.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000F1 /* MUS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MUS.h; sourceTree = "<group>"; };
+		DB31000000000000000000F2 /* p00.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = p00.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000F3 /* p00.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = p00.h; sourceTree = "<group>"; };
+		DB31000000000000000000F4 /* prg.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = prg.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000F5 /* prg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = prg.h; sourceTree = "<group>"; };
+		DB31000000000000000000F6 /* PSID.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = PSID.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000F7 /* PSID.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PSID.h; sourceTree = "<group>"; };
+		DB31000000000000000000F8 /* SidTuneBase.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidTuneBase.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000F9 /* SidTuneBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidTuneBase.h; sourceTree = "<group>"; };
+		DB31000000000000000000FA /* SidTuneCfg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidTuneCfg.h; sourceTree = "<group>"; };
+		DB31000000000000000000FB /* SidTuneInfoImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidTuneInfoImpl.h; sourceTree = "<group>"; };
+		DB31000000000000000000FC /* SidTuneTools.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidTuneTools.cpp; sourceTree = "<group>"; };
+		DB31000000000000000000FD /* SidTuneTools.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidTuneTools.h; sourceTree = "<group>"; };
+		DB31000000000000000000FE /* SmartPtr.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SmartPtr.h; sourceTree = "<group>"; };
+		DB3100000000000000000100 /* iniParser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = iniParser.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000101 /* iniParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iniParser.h; sourceTree = "<group>"; };
+		DB3100000000000000000102 /* SidDatabase.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SidDatabase.cpp; sourceTree = "<group>"; };
+		DB3100000000000000000103 /* SidDatabase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidDatabase.h; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2DC6C6962957019E00A63CEB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2DC6C68F2957019E00A63CEB = {
+			isa = PBXGroup;
+			children = (
+				DB3300000000000000000001 /* libresidfp */,
+				DB3300000000000000000004 /* src */,
+				2DC6C6992957019E00A63CEB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2DC6C6992957019E00A63CEB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2DC6C6982957019E00A63CEB /* libsidplayfp.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000001 /* libresidfp */ = {
+			isa = PBXGroup;
+			children = (
+				DB3100000000000000000001 /* array.h */,
+				DB3100000000000000000002 /* Dac.cpp */,
+				DB3100000000000000000003 /* Dac.h */,
+				DB3100000000000000000004 /* EnvelopeGenerator.cpp */,
+				DB3100000000000000000005 /* EnvelopeGenerator.h */,
+				DB3100000000000000000006 /* ExternalFilter.cpp */,
+				DB3100000000000000000007 /* ExternalFilter.h */,
+				DB3100000000000000000008 /* Filter.cpp */,
+				DB3100000000000000000009 /* Filter.h */,
+				DB310000000000000000000A /* Filter6581.cpp */,
+				DB310000000000000000000B /* Filter6581.h */,
+				DB310000000000000000000C /* Filter8580.cpp */,
+				DB310000000000000000000D /* Filter8580.h */,
+				DB310000000000000000000E /* FilterModelConfig.cpp */,
+				DB310000000000000000000F /* FilterModelConfig.h */,
+				DB3100000000000000000010 /* FilterModelConfig6581.cpp */,
+				DB3100000000000000000011 /* FilterModelConfig6581.h */,
+				DB3100000000000000000012 /* FilterModelConfig8580.cpp */,
+				DB3100000000000000000013 /* FilterModelConfig8580.h */,
+				DB3100000000000000000014 /* Integrator.h */,
+				DB3100000000000000000015 /* Integrator6581.cpp */,
+				DB3100000000000000000016 /* Integrator6581.h */,
+				DB3100000000000000000017 /* Integrator8580.cpp */,
+				DB3100000000000000000018 /* Integrator8580.h */,
+				DB3100000000000000000019 /* Limiter.h */,
+				DB310000000000000000001A /* Noise.h */,
+				DB310000000000000000001B /* OpAmp.cpp */,
+				DB310000000000000000001C /* OpAmp.h */,
+				DB3300000000000000000002 /* resample */,
+				DB3300000000000000000003 /* residfp */,
+				DB310000000000000000001D /* SID.cpp */,
+				DB310000000000000000001E /* SID.h */,
+				DB310000000000000000001F /* siddefs-fp.h */,
+				DB3100000000000000000020 /* Spline.cpp */,
+				DB3100000000000000000021 /* Spline.h */,
+				DB3100000000000000000022 /* State.cpp */,
+				DB3100000000000000000023 /* State.h */,
+				DB3100000000000000000024 /* version.cc */,
+				DB3100000000000000000025 /* Voice.h */,
+				DB3100000000000000000026 /* WaveformCalculator.cpp */,
+				DB3100000000000000000027 /* WaveformCalculator.h */,
+				DB3100000000000000000028 /* WaveformGenerator.cpp */,
+				DB3100000000000000000029 /* WaveformGenerator.h */,
+			);
+			name = libresidfp;
+			path = ../../../libresidfp/src;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000002 /* resample */ = {
+			isa = PBXGroup;
+			children = (
+				DB310000000000000000002A /* PassThrough.h */,
+				DB310000000000000000002B /* Resampler.h */,
+				DB310000000000000000002C /* SincResampler.cpp */,
+				DB310000000000000000002D /* SincResampler.h */,
+				DB310000000000000000002E /* TwoPassSincResampler.h */,
+				DB310000000000000000002F /* ZeroOrderResampler.h */,
+			);
+			path = resample;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000003 /* residfp */ = {
+			isa = PBXGroup;
+			children = (
+				DB3100000000000000000030 /* residfp.cpp */,
+				DB3100000000000000000031 /* residfp.h */,
+				DB3100000000000000000032 /* residfp_defs.h */,
+				DB3100000000000000000033 /* sidversion.h */,
+			);
+			path = residfp;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000004 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				DB3300000000000000000005 /* builders */,
+				DB3300000000000000000008 /* c64 */,
+				DB3100000000000000000040 /* Event.h */,
+				DB3100000000000000000041 /* EventCallback.h */,
+				DB3100000000000000000042 /* EventScheduler.cpp */,
+				DB3100000000000000000043 /* EventScheduler.h */,
+				DB330000000000000000000D /* libs */,
+				DB3100000000000000000044 /* player.cpp */,
+				DB3100000000000000000045 /* player.h */,
+				DB3100000000000000000046 /* properties.h */,
+				DB3100000000000000000047 /* psiddrv.cpp */,
+				DB3100000000000000000048 /* psiddrv.h */,
+				DB3100000000000000000049 /* reloc65.cpp */,
+				DB310000000000000000004A /* reloc65.h */,
+				DB310000000000000000004B /* romCheck.h */,
+				DB310000000000000000004C /* sidcxx11.h */,
+				DB310000000000000000004D /* sidemu.cpp */,
+				DB310000000000000000004E /* sidemu.h */,
+				DB310000000000000000004F /* sidendian.h */,
+				DB3100000000000000000050 /* SidInfoImpl.h */,
+				DB3100000000000000000051 /* sidmd5.h */,
+				DB3100000000000000000052 /* sidmemory.h */,
+				DB330000000000000000000F /* sidplayfp */,
+				DB3100000000000000000053 /* sidrandom.h */,
+				DB3300000000000000000010 /* sidtune */,
+				DB3100000000000000000054 /* simpleMixer.cpp */,
+				DB3100000000000000000055 /* simpleMixer.h */,
+				DB3100000000000000000056 /* stringutils.h */,
+				DB3300000000000000000011 /* utils */,
+			);
+			name = src;
+			path = ../../src;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000005 /* builders */ = {
+			isa = PBXGroup;
+			children = (
+				DB3300000000000000000006 /* residfp-builder */,
+				DB3300000000000000000007 /* sidlite-builder */,
+			);
+			path = builders;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000006 /* residfp-builder */ = {
+			isa = PBXGroup;
+			children = (
+				DB3100000000000000000060 /* residfp-builder.cpp */,
+				DB3100000000000000000061 /* residfp-emu.cpp */,
+				DB3100000000000000000062 /* residfp-emu.h */,
+				DB3100000000000000000063 /* residfp.h */,
+			);
+			path = "residfp-builder";
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000007 /* sidlite-builder */ = {
+			isa = PBXGroup;
+			children = (
+				DB3300000000000000000012 /* sidlite */,
+				DB3100000000000000000064 /* sidlite-builder.cpp */,
+				DB3100000000000000000065 /* sidlite-emu.cpp */,
+				DB3100000000000000000066 /* sidlite-emu.h */,
+				DB3100000000000000000067 /* sidlite.h */,
+			);
+			path = "sidlite-builder";
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000008 /* c64 */ = {
+			isa = PBXGroup;
+			children = (
+				DB3300000000000000000009 /* Banks */,
+				DB3100000000000000000080 /* c64.cpp */,
+				DB3100000000000000000081 /* c64.h */,
+				DB3100000000000000000082 /* c64cia.h */,
+				DB3100000000000000000083 /* c64cpu.h */,
+				DB3100000000000000000084 /* c64env.h */,
+				DB3100000000000000000085 /* c64sid.h */,
+				DB3100000000000000000086 /* c64vic.h */,
+				DB330000000000000000000A /* CIA */,
+				DB330000000000000000000B /* CPU */,
+				DB3100000000000000000087 /* mmu.cpp */,
+				DB3100000000000000000088 /* mmu.h */,
+				DB330000000000000000000C /* VIC_II */,
+			);
+			path = c64;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000009 /* Banks */ = {
+			isa = PBXGroup;
+			children = (
+				DB3100000000000000000090 /* Bank.h */,
+				DB3100000000000000000091 /* ColorRAMBank.h */,
+				DB3100000000000000000092 /* DisconnectedBusBank.h */,
+				DB3100000000000000000093 /* ExtraSidBank.h */,
+				DB3100000000000000000094 /* IOBank.h */,
+				DB3100000000000000000095 /* NullSid.h */,
+				DB3100000000000000000096 /* pla.h */,
+				DB3100000000000000000097 /* SidBank.h */,
+				DB3100000000000000000098 /* SystemRAMBank.h */,
+				DB3100000000000000000099 /* SystemROMBanks.h */,
+				DB310000000000000000009A /* ZeroRAMBank.h */,
+			);
+			path = Banks;
+			sourceTree = "<group>";
+		};
+		DB330000000000000000000A /* CIA */ = {
+			isa = PBXGroup;
+			children = (
+				DB31000000000000000000A0 /* interrupt.cpp */,
+				DB31000000000000000000A1 /* interrupt.h */,
+				DB31000000000000000000A2 /* mos652x.cpp */,
+				DB31000000000000000000A3 /* mos652x.h */,
+				DB31000000000000000000A4 /* SerialPort.cpp */,
+				DB31000000000000000000A5 /* SerialPort.h */,
+				DB31000000000000000000A6 /* timer.cpp */,
+				DB31000000000000000000A7 /* timer.h */,
+				DB31000000000000000000A8 /* tod.cpp */,
+				DB31000000000000000000A9 /* tod.h */,
+			);
+			path = CIA;
+			sourceTree = "<group>";
+		};
+		DB330000000000000000000B /* CPU */ = {
+			isa = PBXGroup;
+			children = (
+				DB31000000000000000000B0 /* flags.h */,
+				DB31000000000000000000B1 /* mos6510.cpp */,
+				DB31000000000000000000B2 /* mos6510.h */,
+				DB31000000000000000000B3 /* mos6510debug.cpp */,
+				DB31000000000000000000B4 /* mos6510debug.h */,
+				DB31000000000000000000B5 /* opcodes.h */,
+			);
+			path = CPU;
+			sourceTree = "<group>";
+		};
+		DB330000000000000000000C /* VIC_II */ = {
+			isa = PBXGroup;
+			children = (
+				DB31000000000000000000C0 /* lightpen.h */,
+				DB31000000000000000000C1 /* mos656x.cpp */,
+				DB31000000000000000000C2 /* mos656x.h */,
+				DB31000000000000000000C3 /* sprites.h */,
+			);
+			path = VIC_II;
+			sourceTree = "<group>";
+		};
+		DB330000000000000000000D /* libs */ = {
+			isa = PBXGroup;
+			children = (
+				DB330000000000000000000E /* hashlib */,
+			);
+			path = libs;
+			sourceTree = "<group>";
+		};
+		DB330000000000000000000E /* hashlib */ = {
+			isa = PBXGroup;
+			children = (
+				DB31000000000000000000D0 /* config.hpp */,
+				DB31000000000000000000D1 /* core.hpp */,
+				DB31000000000000000000D2 /* md5.hpp */,
+			);
+			path = hashlib;
+			sourceTree = "<group>";
+		};
+		DB330000000000000000000F /* sidplayfp */ = {
+			isa = PBXGroup;
+			children = (
+				DB31000000000000000000E0 /* sidbuilder.cpp */,
+				DB31000000000000000000E1 /* sidbuilder.h */,
+				DB31000000000000000000E2 /* SidConfig.cpp */,
+				DB31000000000000000000E3 /* SidConfig.h */,
+				DB31000000000000000000E4 /* siddefs.h */,
+				DB31000000000000000000E5 /* SidInfo.cpp */,
+				DB31000000000000000000E6 /* SidInfo.h */,
+				DB31000000000000000000E7 /* sidplayfp.cpp */,
+				DB31000000000000000000E8 /* sidplayfp.h */,
+				DB31000000000000000000E9 /* SidTune.cpp */,
+				DB31000000000000000000EA /* SidTune.h */,
+				DB31000000000000000000EB /* SidTuneInfo.cpp */,
+				DB31000000000000000000EC /* SidTuneInfo.h */,
+				DB31000000000000000000ED /* sidversion.h */,
+			);
+			path = sidplayfp;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000010 /* sidtune */ = {
+			isa = PBXGroup;
+			children = (
+				DB31000000000000000000F0 /* MUS.cpp */,
+				DB31000000000000000000F1 /* MUS.h */,
+				DB31000000000000000000F2 /* p00.cpp */,
+				DB31000000000000000000F3 /* p00.h */,
+				DB31000000000000000000F4 /* prg.cpp */,
+				DB31000000000000000000F5 /* prg.h */,
+				DB31000000000000000000F6 /* PSID.cpp */,
+				DB31000000000000000000F7 /* PSID.h */,
+				DB31000000000000000000F8 /* SidTuneBase.cpp */,
+				DB31000000000000000000F9 /* SidTuneBase.h */,
+				DB31000000000000000000FA /* SidTuneCfg.h */,
+				DB31000000000000000000FB /* SidTuneInfoImpl.h */,
+				DB31000000000000000000FC /* SidTuneTools.cpp */,
+				DB31000000000000000000FD /* SidTuneTools.h */,
+				DB31000000000000000000FE /* SmartPtr.h */,
+			);
+			path = sidtune;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000011 /* utils */ = {
+			isa = PBXGroup;
+			children = (
+				DB3100000000000000000100 /* iniParser.cpp */,
+				DB3100000000000000000101 /* iniParser.h */,
+				DB3100000000000000000102 /* SidDatabase.cpp */,
+				DB3100000000000000000103 /* SidDatabase.h */,
+			);
+			path = utils;
+			sourceTree = "<group>";
+		};
+		DB3300000000000000000012 /* sidlite */ = {
+			isa = PBXGroup;
+			children = (
+				DB3100000000000000000068 /* ADSR.cpp */,
+				DB3100000000000000000069 /* ADSR.h */,
+				DB310000000000000000006A /* cw_tables.h */,
+				DB310000000000000000006B /* filt_tables.h */,
+				DB310000000000000000006C /* Filter.cpp */,
+				DB310000000000000000006D /* Filter.h */,
+				DB310000000000000000006E /* SID.cpp */,
+				DB310000000000000000006F /* SID.h */,
+				DB3100000000000000000070 /* sl_constants.h */,
+				DB3100000000000000000071 /* sl_defs.h */,
+				DB3100000000000000000072 /* sl_settings.h */,
+				DB3100000000000000000073 /* WavGen.cpp */,
+				DB3100000000000000000074 /* WavGen.h */,
+			);
+			path = sidlite;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2DC6C6972957019E00A63CEB /* sidplayfp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2DC6C69C2957019E00A63CEB /* Build configuration list for PBXNativeTarget "sidplayfp" */;
+			buildPhases = (
+				2DC6C6952957019E00A63CEB /* Sources */,
+				2DC6C6962957019E00A63CEB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = sidplayfp;
+			productName = sidplayfp;
+			productReference = 2DC6C6982957019E00A63CEB /* libsidplayfp.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2DC6C6902957019E00A63CEB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					2DC6C6972957019E00A63CEB = {
+						CreatedOnToolsVersion = 14.2;
+					};
+				};
+			};
+			buildConfigurationList = 2DC6C6932957019E00A63CEB /* Build configuration list for PBXProject "sidplayfp" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2DC6C68F2957019E00A63CEB;
+			productRefGroup = 2DC6C6992957019E00A63CEB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2DC6C6972957019E00A63CEB /* sidplayfp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2DC6C6952957019E00A63CEB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB3200000000000000000068 /* ADSR.cpp in Sources */,
+				DB3200000000000000000080 /* c64.cpp in Sources */,
+				DB3200000000000000000002 /* Dac.cpp in Sources */,
+				DB3200000000000000000004 /* EnvelopeGenerator.cpp in Sources */,
+				DB3200000000000000000042 /* EventScheduler.cpp in Sources */,
+				DB3200000000000000000006 /* ExternalFilter.cpp in Sources */,
+				DB3200000000000000000008 /* Filter.cpp in Sources */,
+				DB320000000000000000006C /* Filter.cpp in Sources */,
+				DB320000000000000000000A /* Filter6581.cpp in Sources */,
+				DB320000000000000000000C /* Filter8580.cpp in Sources */,
+				DB320000000000000000000E /* FilterModelConfig.cpp in Sources */,
+				DB3200000000000000000010 /* FilterModelConfig6581.cpp in Sources */,
+				DB3200000000000000000012 /* FilterModelConfig8580.cpp in Sources */,
+				DB3200000000000000000100 /* iniParser.cpp in Sources */,
+				DB3200000000000000000015 /* Integrator6581.cpp in Sources */,
+				DB3200000000000000000017 /* Integrator8580.cpp in Sources */,
+				DB32000000000000000000A0 /* interrupt.cpp in Sources */,
+				DB3200000000000000000087 /* mmu.cpp in Sources */,
+				DB32000000000000000000B1 /* mos6510.cpp in Sources */,
+				DB32000000000000000000B3 /* mos6510debug.cpp in Sources */,
+				DB32000000000000000000A2 /* mos652x.cpp in Sources */,
+				DB32000000000000000000C1 /* mos656x.cpp in Sources */,
+				DB32000000000000000000F0 /* MUS.cpp in Sources */,
+				DB320000000000000000001B /* OpAmp.cpp in Sources */,
+				DB32000000000000000000F2 /* p00.cpp in Sources */,
+				DB3200000000000000000044 /* player.cpp in Sources */,
+				DB32000000000000000000F4 /* prg.cpp in Sources */,
+				DB32000000000000000000F6 /* PSID.cpp in Sources */,
+				DB3200000000000000000047 /* psiddrv.cpp in Sources */,
+				DB3200000000000000000049 /* reloc65.cpp in Sources */,
+				DB3200000000000000000060 /* residfp-builder.cpp in Sources */,
+				DB3200000000000000000061 /* residfp-emu.cpp in Sources */,
+				DB3200000000000000000030 /* residfp.cpp in Sources */,
+				DB32000000000000000000A4 /* SerialPort.cpp in Sources */,
+				DB320000000000000000001D /* SID.cpp in Sources */,
+				DB320000000000000000006E /* SID.cpp in Sources */,
+				DB32000000000000000000E0 /* sidbuilder.cpp in Sources */,
+				DB32000000000000000000E2 /* SidConfig.cpp in Sources */,
+				DB3200000000000000000102 /* SidDatabase.cpp in Sources */,
+				DB320000000000000000004D /* sidemu.cpp in Sources */,
+				DB32000000000000000000E5 /* SidInfo.cpp in Sources */,
+				DB3200000000000000000064 /* sidlite-builder.cpp in Sources */,
+				DB3200000000000000000065 /* sidlite-emu.cpp in Sources */,
+				DB32000000000000000000E7 /* sidplayfp.cpp in Sources */,
+				DB32000000000000000000E9 /* SidTune.cpp in Sources */,
+				DB32000000000000000000F8 /* SidTuneBase.cpp in Sources */,
+				DB32000000000000000000EB /* SidTuneInfo.cpp in Sources */,
+				DB32000000000000000000FC /* SidTuneTools.cpp in Sources */,
+				DB3200000000000000000054 /* simpleMixer.cpp in Sources */,
+				DB320000000000000000002C /* SincResampler.cpp in Sources */,
+				DB3200000000000000000020 /* Spline.cpp in Sources */,
+				DB3200000000000000000022 /* State.cpp in Sources */,
+				DB32000000000000000000A6 /* timer.cpp in Sources */,
+				DB32000000000000000000A8 /* tod.cpp in Sources */,
+				DB3200000000000000000024 /* version.cc in Sources */,
+				DB3200000000000000000026 /* WaveformCalculator.cpp in Sources */,
+				DB3200000000000000000028 /* WaveformGenerator.cpp in Sources */,
+				DB3200000000000000000073 /* WavGen.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2DC6C69A2957019E00A63CEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		2DC6C69B2957019E00A63CEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		2DC6C69D2957019E00A63CEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					HAVE_CXX17,
+					"HAVE_STRCASECMP=1",
+					"HAVE_STRNCASECMP=1",
+					"VERSION=\\\"3.1.2\\\"",
+					"PACKAGE_NAME=\\\"libsidplayfp\\\"",
+					"PACKAGE_VERSION=\\\"3.1.2\\\"",
+					"PACKAGE_URL=\\\"https://github.com/libsidplayfp/libsidplayfp/\\\"",
+					NDEBUG,
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../src",
+					"$(SRCROOT)/../../src/sidtune",
+					"$(SRCROOT)/../../src/builders/residfp-builder",
+					"$(SRCROOT)/../../../libresidfp/src",
+				);
+				LD_DYLIB_INSTALL_NAME = "@loader_path/$(EXECUTABLE_PATH)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				USE_HEADERMAP = NO;
+			};
+			name = Debug;
+		};
+		2DC6C69E2957019E00A63CEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					HAVE_CXX17,
+					"HAVE_STRCASECMP=1",
+					"HAVE_STRNCASECMP=1",
+					"VERSION=\\\"3.1.2\\\"",
+					"PACKAGE_NAME=\\\"libsidplayfp\\\"",
+					"PACKAGE_VERSION=\\\"3.1.2\\\"",
+					"PACKAGE_URL=\\\"https://github.com/libsidplayfp/libsidplayfp/\\\"",
+					NDEBUG,
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../src",
+					"$(SRCROOT)/../../src/sidtune",
+					"$(SRCROOT)/../../src/builders/residfp-builder",
+					"$(SRCROOT)/../../../libresidfp/src",
+				);
+				LD_DYLIB_INSTALL_NAME = "@loader_path/$(EXECUTABLE_PATH)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				USE_HEADERMAP = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2DC6C6932957019E00A63CEB /* Build configuration list for PBXProject "sidplayfp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2DC6C69A2957019E00A63CEB /* Debug */,
+				2DC6C69B2957019E00A63CEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2DC6C69C2957019E00A63CEB /* Build configuration list for PBXNativeTarget "sidplayfp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2DC6C69D2957019E00A63CEB /* Debug */,
+				2DC6C69E2957019E00A63CEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2DC6C6902957019E00A63CEB /* Project object */;
+}
