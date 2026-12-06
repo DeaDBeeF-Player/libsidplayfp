@@ -7,64 +7,64 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DB3200000000000000000068 /* ADSR.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000068 /* ADSR.cpp */; };
-		DB3200000000000000000080 /* c64.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000080 /* c64.cpp */; };
 		DB3200000000000000000002 /* Dac.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000002 /* Dac.cpp */; };
 		DB3200000000000000000004 /* EnvelopeGenerator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000004 /* EnvelopeGenerator.cpp */; };
-		DB3200000000000000000042 /* EventScheduler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000042 /* EventScheduler.cpp */; };
 		DB3200000000000000000006 /* ExternalFilter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000006 /* ExternalFilter.cpp */; };
 		DB3200000000000000000008 /* Filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000008 /* Filter.cpp */; };
-		DB320000000000000000006C /* Filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000006C /* Filter.cpp */; };
 		DB320000000000000000000A /* Filter6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000000A /* Filter6581.cpp */; };
 		DB320000000000000000000C /* Filter8580.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000000C /* Filter8580.cpp */; };
 		DB320000000000000000000E /* FilterModelConfig.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000000E /* FilterModelConfig.cpp */; };
 		DB3200000000000000000010 /* FilterModelConfig6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000010 /* FilterModelConfig6581.cpp */; };
 		DB3200000000000000000012 /* FilterModelConfig8580.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000012 /* FilterModelConfig8580.cpp */; };
-		DB3200000000000000000100 /* iniParser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000100 /* iniParser.cpp */; };
 		DB3200000000000000000015 /* Integrator6581.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000015 /* Integrator6581.cpp */; };
 		DB3200000000000000000017 /* Integrator8580.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000017 /* Integrator8580.cpp */; };
-		DB32000000000000000000A0 /* interrupt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A0 /* interrupt.cpp */; };
-		DB3200000000000000000087 /* mmu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000087 /* mmu.cpp */; };
-		DB32000000000000000000B1 /* mos6510.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000B1 /* mos6510.cpp */; };
-		DB32000000000000000000B3 /* mos6510debug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000B3 /* mos6510debug.cpp */; };
-		DB32000000000000000000A2 /* mos652x.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A2 /* mos652x.cpp */; };
-		DB32000000000000000000C1 /* mos656x.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000C1 /* mos656x.cpp */; };
-		DB32000000000000000000F0 /* MUS.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F0 /* MUS.cpp */; };
 		DB320000000000000000001B /* OpAmp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000001B /* OpAmp.cpp */; };
-		DB32000000000000000000F2 /* p00.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F2 /* p00.cpp */; };
-		DB3200000000000000000044 /* player.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000044 /* player.cpp */; };
-		DB32000000000000000000F4 /* prg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F4 /* prg.cpp */; };
-		DB32000000000000000000F6 /* PSID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F6 /* PSID.cpp */; };
-		DB3200000000000000000047 /* psiddrv.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000047 /* psiddrv.cpp */; };
-		DB3200000000000000000049 /* reloc65.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000049 /* reloc65.cpp */; };
-		DB3200000000000000000060 /* residfp-builder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000060 /* residfp-builder.cpp */; };
-		DB3200000000000000000061 /* residfp-emu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000061 /* residfp-emu.cpp */; };
-		DB3200000000000000000030 /* residfp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000030 /* residfp.cpp */; };
-		DB32000000000000000000A4 /* SerialPort.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A4 /* SerialPort.cpp */; };
 		DB320000000000000000001D /* SID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000001D /* SID.cpp */; };
-		DB320000000000000000006E /* SID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000006E /* SID.cpp */; };
-		DB32000000000000000000E0 /* sidbuilder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E0 /* sidbuilder.cpp */; };
-		DB32000000000000000000E2 /* SidConfig.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E2 /* SidConfig.cpp */; };
-		DB3200000000000000000102 /* SidDatabase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000102 /* SidDatabase.cpp */; };
-		DB320000000000000000004D /* sidemu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000004D /* sidemu.cpp */; };
-		DB32000000000000000000E5 /* SidInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E5 /* SidInfo.cpp */; };
-		DB3200000000000000000064 /* sidlite-builder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000064 /* sidlite-builder.cpp */; };
-		DB3200000000000000000065 /* sidlite-emu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000065 /* sidlite-emu.cpp */; };
-		DB32000000000000000000E7 /* sidplayfp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E7 /* sidplayfp.cpp */; };
-		DB32000000000000000000E9 /* SidTune.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E9 /* SidTune.cpp */; };
-		DB32000000000000000000F8 /* SidTuneBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F8 /* SidTuneBase.cpp */; };
-		DB32000000000000000000EB /* SidTuneInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000EB /* SidTuneInfo.cpp */; };
-		DB32000000000000000000FC /* SidTuneTools.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000FC /* SidTuneTools.cpp */; };
-		DB3200000000000000000054 /* simpleMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000054 /* simpleMixer.cpp */; };
-		DB320000000000000000002C /* SincResampler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000002C /* SincResampler.cpp */; };
 		DB3200000000000000000020 /* Spline.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000020 /* Spline.cpp */; };
 		DB3200000000000000000022 /* State.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000022 /* State.cpp */; };
-		DB32000000000000000000A6 /* timer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A6 /* timer.cpp */; };
-		DB32000000000000000000A8 /* tod.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A8 /* tod.cpp */; };
 		DB3200000000000000000024 /* version.cc in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000024 /* version.cc */; };
 		DB3200000000000000000026 /* WaveformCalculator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000026 /* WaveformCalculator.cpp */; };
 		DB3200000000000000000028 /* WaveformGenerator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000028 /* WaveformGenerator.cpp */; };
+		DB320000000000000000002C /* SincResampler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000002C /* SincResampler.cpp */; };
+		DB3200000000000000000030 /* residfp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000030 /* residfp.cpp */; };
+		DB3200000000000000000042 /* EventScheduler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000042 /* EventScheduler.cpp */; };
+		DB3200000000000000000044 /* player.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000044 /* player.cpp */; };
+		DB3200000000000000000047 /* psiddrv.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000047 /* psiddrv.cpp */; };
+		DB3200000000000000000049 /* reloc65.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000049 /* reloc65.cpp */; };
+		DB320000000000000000004D /* sidemu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000004D /* sidemu.cpp */; };
+		DB3200000000000000000054 /* simpleMixer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000054 /* simpleMixer.cpp */; };
+		DB3200000000000000000060 /* residfp-builder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000060 /* residfp-builder.cpp */; };
+		DB3200000000000000000061 /* residfp-emu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000061 /* residfp-emu.cpp */; };
+		DB3200000000000000000064 /* sidlite-builder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000064 /* sidlite-builder.cpp */; };
+		DB3200000000000000000065 /* sidlite-emu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000065 /* sidlite-emu.cpp */; };
+		DB3200000000000000000068 /* ADSR.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000068 /* ADSR.cpp */; };
+		DB320000000000000000006C /* Filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000006C /* Filter.cpp */; };
+		DB320000000000000000006E /* SID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB310000000000000000006E /* SID.cpp */; };
 		DB3200000000000000000073 /* WavGen.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000073 /* WavGen.cpp */; };
+		DB3200000000000000000080 /* c64.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000080 /* c64.cpp */; };
+		DB3200000000000000000087 /* mmu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000087 /* mmu.cpp */; };
+		DB32000000000000000000A0 /* interrupt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A0 /* interrupt.cpp */; };
+		DB32000000000000000000A2 /* mos652x.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A2 /* mos652x.cpp */; };
+		DB32000000000000000000A4 /* SerialPort.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A4 /* SerialPort.cpp */; };
+		DB32000000000000000000A6 /* timer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A6 /* timer.cpp */; };
+		DB32000000000000000000A8 /* tod.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000A8 /* tod.cpp */; };
+		DB32000000000000000000B1 /* mos6510.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000B1 /* mos6510.cpp */; };
+		DB32000000000000000000B3 /* mos6510debug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000B3 /* mos6510debug.cpp */; };
+		DB32000000000000000000C1 /* mos656x.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000C1 /* mos656x.cpp */; };
+		DB32000000000000000000E0 /* sidbuilder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E0 /* sidbuilder.cpp */; };
+		DB32000000000000000000E2 /* SidConfig.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E2 /* SidConfig.cpp */; };
+		DB32000000000000000000E5 /* SidInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E5 /* SidInfo.cpp */; };
+		DB32000000000000000000E7 /* sidplayfp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E7 /* sidplayfp.cpp */; };
+		DB32000000000000000000E9 /* SidTune.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000E9 /* SidTune.cpp */; };
+		DB32000000000000000000EB /* SidTuneInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000EB /* SidTuneInfo.cpp */; };
+		DB32000000000000000000F0 /* MUS.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F0 /* MUS.cpp */; };
+		DB32000000000000000000F2 /* p00.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F2 /* p00.cpp */; };
+		DB32000000000000000000F4 /* prg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F4 /* prg.cpp */; };
+		DB32000000000000000000F6 /* PSID.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F6 /* PSID.cpp */; };
+		DB32000000000000000000F8 /* SidTuneBase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000F8 /* SidTuneBase.cpp */; };
+		DB32000000000000000000FC /* SidTuneTools.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB31000000000000000000FC /* SidTuneTools.cpp */; };
+		DB3200000000000000000100 /* iniParser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000100 /* iniParser.cpp */; };
+		DB3200000000000000000102 /* SidDatabase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB3100000000000000000102 /* SidDatabase.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -711,7 +711,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -741,7 +741,6 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -769,7 +768,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -799,7 +798,6 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -817,7 +815,6 @@
 		2DC6C69D2957019E00A63CEB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				EXECUTABLE_PREFIX = lib;
@@ -847,7 +844,6 @@
 		2DC6C69E2957019E00A63CEB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				EXECUTABLE_PREFIX = lib;
